@@ -10,7 +10,7 @@
     <button id="entr.myBtnImport" onclick="entr_myImport()">Import ...</button>
     <button id="entr.myBtnExport" onclick="entr_myExport()">Export ...</button>
     % if upload_name:
-      <button id="entr.myBtnUpload" onclick="entr_myUpload()">Upload to ${upload_name} ...</button>
+      <button id="entr.myBtnUpload" onclick="entr_myUpload()">Upload ...</button>
     % endif
     <button id="entr.myBtnPrint" onclick="entr_myPrint()">Print ...</button>
     <button id="entr.myBtnAdd" onclick="entr_myAdd()">Add entry ...</button>
@@ -57,7 +57,7 @@
           <div id="entr_import_1" class="params">
             <table>
               <tr>
-                <th class="input-header"><label for="file1">File</label></th>
+                <th class="input-header"><label for="entr.import.file1">File</label></th>
                 <td><input id="entr.import.file1" name="browse1" type="file" class="required" accept=".xml"/></td>
               </tr>
             </table>
@@ -65,7 +65,7 @@
           <div id="entr_import_2" class="params">
             <table>
               <tr>
-                <th class="input-header"><label for="file2">File</label></th>
+                <th class="input-header"><label for="entr.import.file2">File</label></th>
                 <td><input id="entr.import.file2" name="browse2" type="file" class="required" accept=".xml"/></td>
               </tr>
             </table>
@@ -73,7 +73,7 @@
           <div id="entr_import_3" class="params">
             <table>
               <tr>
-                <th class="input-header"><label for="file3">File</label></th>
+                <th class="input-header"><label for="entr.import.file3">File</label></th>
                 <td><input id="entr.import.file3" name="browse3" type="file" class="required" accept=".csv,.txt"/></td>
               </tr>
             </table>
@@ -81,7 +81,7 @@
           <div id="entr_import_4" class="params">
             <table>
               <tr>
-                <th class="input-header"><label for="file4">File</label></th>
+                <th class="input-header"><label for="entr.import.file4">File</label></th>
                 <td><input id="entr.import.file4" name="browse4" type="file" class="required"/></td>
               </tr>
             </table>
@@ -154,11 +154,34 @@
     <!-- Modal content -->
     <div class="modal-content">
       <span class="close" onclick="document.getElementById('entr.uploadDialog').style.display='none'">&times;</span>
-      <form id="entr.upload.form" class="form-container" onsubmit="entr_submitUpload(); return false;">
-        <p>Confirm: Upload the results of the event <b id="entr.uploadEventName"></b> to ${upload_name}?</p>
+      <form id="entr.upload.form" class="form-container" onsubmit="document.getElementById('entr.uploadConfirmDialog').style.display='flex'; return false;">
+        <p>Upload</p>
+        <div>
+          <input id="entr_radio_upload_1" name="entr_upload" type="radio" value="entr.upload.1"
+                 onchange="updateDisplayedParams('entr_upload_1')" required checked/>
+          <label for="entr_radio_upload_1">Upload to ${upload_name}</label>
+        </div>
+        <p>Settings</p>
+        <div id="entr_upload">
+          <div id="entr_upload_1" class="params">
+          </div>
+        </div>
+        <p></p>
+        <p></p>
         <button id="entr.uploadSubmit" type="submit" class="btn">Upload</button>
         <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadDialog').style.display='none'">Cancel</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Confirmation modal -->
+  <div class="modal-confirm" id="entr.uploadConfirmDialog">
+    <div class="modal-content-confirm">
+      <span class="close" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">&times;</span>
+      <p>Confirm:</p>
+      <p>Upload the results of the event <b id="entr.uploadEventName"></b> to ${upload_name}?</p>
+      <button type="button" class="btn" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'; entr_submitUpload();">Upload</button>
+      <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">Cancel</button>
     </div>
   </div>
   % endif
@@ -525,32 +548,36 @@
     }
 
     function entr_submitUpload() {
-        const button = document.getElementById('entr.uploadSubmit');
-        button.disabled = true;
-        button.textContent = 'Uploading ...';
-        function done() {
-            button.disabled = false;
-            button.textContent = 'Upload';
-        }
-        var data = new FormData();
+        var form = document.getElementById('entr.upload.form');
+        var data = new FormData(form);
         data.append('event_id', window.event_id);
+        data.append('view', entr_view);
         var xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function() {
             if (this.readyState == 4 && this.status != 0) {
-                done();
+                document.getElementById('progress').style.display = 'none';
                 if (this.status == 200) {
                     document.getElementById('entr.uploadDialog').style.display = 'none';
                     entr_showUploadAnswer(JSON.parse(this.responseText));
-                } else {
-                    window.alert(this.responseText);
+                }
+                if (this.status == 400) {
+                    showAlert(this.response);
+                }
+                if (this.status == 409) {
+                    showAlert(this.response);
+                }
+                if (this.status == 500) {
+                    showAlert(this.response);
                 }
             }
         };
         xhr.onerror = function() {
-            done();
+            document.getElementById('progress').style.display = 'none';
             window.alert("Network error");
         };
         xhr.open("POST", "entry/upload", true);
+        document.getElementById('progress.content').textContent = "Uploading";
+        document.getElementById('progress').style.display='flex';
         xhr.send(data);
     }
 
@@ -580,6 +607,7 @@
             showAlert("Network error");
         };
         xhr.open("POST", "entry/print", true);
+        document.getElementById('progress.content').textContent = "Generating PDF";
         document.getElementById('progress').style.display='flex';
         xhr.responseType = "arraybuffer";
         if (selected == "entr.print.1") {

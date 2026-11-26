@@ -217,7 +217,9 @@ EVENT = EventType(
 
 
 def post_upload(event_id: str) -> Any:
-    body = urllib.parse.urlencode({"event_id": event_id}).encode()
+    body = urllib.parse.urlencode(
+        {"event_id": event_id, "view": "entries", "entr_upload": "entr.upload.1"}
+    ).encode()
     bottle.request.bind(
         {
             "REQUEST_METHOD": "POST",

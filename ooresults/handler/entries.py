@@ -311,23 +311,25 @@ def post_upload() -> str | bottle.HTTPResponse:
 
     data = bottle.request.forms
     try:
-        event_id = int(data.event_id)
+        event_id = int(data.event_id) if data.event_id != "" else -1
+
+        if data.entr_upload == "entr.upload.1":
+            event, class_results = model.results.event_class_results(event_id=event_id)
+            content = iof_result_list.create_result_list(event, class_results)
+            answer = upload.upload(content=content)
+            return json.dumps(
+                {
+                    "ok": answer.ok,
+                    "message": answer.message,
+                    "review_url": answer.review_url,
+                }
+            )
+        else:
+            return bottle.HTTPResponse(status=409, body="entr_upload is incorrect")
     except ValueError:
         return bottle.HTTPResponse(status=409, body="No event selected")
-    try:
-        event, class_results = model.results.event_class_results(event_id=event_id)
     except EventNotFoundError:
         return bottle.HTTPResponse(status=409, body="Event deleted")
-
-    content = iof_result_list.create_result_list(event, class_results)
-    answer = upload.upload(content=content)
-    return json.dumps(
-        {
-            "ok": answer.ok,
-            "message": answer.message,
-            "review_url": answer.review_url,
-        }
-    )
 
 
 @bottle.post("/entry/print")

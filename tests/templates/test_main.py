@@ -59,6 +59,6 @@ def test_upload_button_is_shown_if_upload_is_configured() -> None:
     html = Html(text=render.main(events=[], upload_name="Munich <O-Cup>"))
 
     button = html.find(path=".//div[@id='entr.actions']/button[@id='entr.myBtnUpload']")
-    assert button.text == "Upload to Munich <O-Cup> ..."
+    assert button.text == "Upload ..."
     assert button.attrib["onclick"] == "entr_myUpload()"
     html.find(path=".//div[@id='entr.uploadDialog']//form[@id='entr.upload.form']")
