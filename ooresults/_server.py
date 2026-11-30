@@ -62,7 +62,7 @@ def admin() -> str:
     upload = result_upload.upload
     return render.main(
         events=model.events.get_events(),
-        upload_name=upload.name if upload is not None else None,
+        upload_action=upload is not None and upload.name != "",
     )
 
 

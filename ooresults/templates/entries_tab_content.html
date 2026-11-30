@@ -1,5 +1,5 @@
 ## entries_table: str
-## upload_name: Optional[str]
+## upload_action: bool
 
 
 <!-- Tab content -->
@@ -9,7 +9,7 @@
     <button id="entr.myBtnReload" onclick="entr_update()">Reload</button>
     <button id="entr.myBtnImport" onclick="entr_myImport()">Import ...</button>
     <button id="entr.myBtnExport" onclick="entr_myExport()">Export ...</button>
-    % if upload_name:
+    % if upload_action:
       <button id="entr.myBtnUpload" onclick="entr_myUpload()">Upload ...</button>
     % endif
     <button id="entr.myBtnPrint" onclick="entr_myPrint()">Print ...</button>
@@ -148,44 +148,6 @@
     </div>
   </div>
 
-  % if upload_name:
-  <!-- The Modal -->
-  <div class="modal" id="entr.uploadDialog">
-    <!-- Modal content -->
-    <div class="modal-content">
-      <span class="close" onclick="document.getElementById('entr.uploadDialog').style.display='none'">&times;</span>
-      <form id="entr.upload.form" class="form-container" onsubmit="document.getElementById('entr.uploadConfirmDialog').style.display='flex'; return false;">
-        <p>Upload</p>
-        <div>
-          <input id="entr_radio_upload_1" name="entr_upload" type="radio" value="entr.upload.1"
-                 onchange="updateDisplayedParams('entr_upload_1')" required checked/>
-          <label for="entr_radio_upload_1">Upload to ${upload_name}</label>
-        </div>
-        <p>Settings</p>
-        <div id="entr_upload">
-          <div id="entr_upload_1" class="params">
-          </div>
-        </div>
-        <p></p>
-        <p></p>
-        <button id="entr.uploadSubmit" type="submit" class="btn">Upload</button>
-        <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadDialog').style.display='none'">Cancel</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Confirmation modal -->
-  <div class="modal-confirm" id="entr.uploadConfirmDialog">
-    <div class="modal-content-confirm">
-      <span class="close" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">&times;</span>
-      <p>Confirm:</p>
-      <p>Upload the results of the event <b id="entr.uploadEventName"></b> to ${upload_name}?</p>
-      <button type="button" class="btn" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'; entr_submitUpload();">Upload</button>
-      <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">Cancel</button>
-    </div>
-  </div>
-  % endif
-
   <!-- The Modal -->
   <div class="modal" id="entr.printDialog">
     <!-- Modal content -->
@@ -225,6 +187,10 @@
   <!-- The Modal -->
   <div class="modal" id="entr.addDialog">
   </div> 
+
+  <!-- The Modal -->
+  <div id="entr.modal">
+  </div>
 
   <!-- The Modal -->
   <div class="modal" id="entr.deleteDialog">
@@ -362,6 +328,29 @@
         };
         xhr.open("POST", "entry/fill_competitors_form", true);
         var data = {'event_id': window.event_id};
+        xhr.send(data);
+    }
+
+    function entr_myUpload() {
+        var xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+                document.getElementById('entr.modal').innerHTML = this.responseText;
+                document.getElementById('entr.uploadDialog').style.display='block';
+            }
+            if (this.readyState == 4 && this.status == 409) {
+                window.alert(this.responseText);
+            }
+            if (this.readyState == 4 && this.status == 500) {
+                window.alert(this.responseText);
+            }
+        };
+        xhr.onerror = function() {
+            window.alert("Network error");
+        };
+        xhr.open("POST", "entry/fill_upload_form", true);
+        var data = new FormData();
+        data.append('event_id', window.event_id);
         xhr.send(data);
     }
 
@@ -515,16 +504,6 @@
             mimetype = "text/csv";
         }
         xhr.send(data);
-    }
-
-    function entr_myUpload() {
-        if (window.event_id == null) {
-            window.alert("Please select an event first");
-            return;
-        }
-        const name = document.getElementById('entr.event_name');
-        document.getElementById('entr.uploadEventName').textContent = name ? name.textContent : '';
-        document.getElementById('entr.uploadDialog').style.display = 'block';
     }
 
     function entr_showUploadAnswer(obj) {

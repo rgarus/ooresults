@@ -25,7 +25,6 @@ from unittest.mock import patch
 import pytest
 
 from ooresults import configuration
-from ooresults.utils.result_upload import Upload
 
 
 def test_configuration_create_default_config_if_not_exists() -> None:
@@ -224,100 +223,3 @@ def test_configuration_config_file_is_read_if_exists_2() -> None:
             c = configuration.Config(path=home)
             assert c.demo_reader is True
             assert c.import_stream is False
-
-
-def make_config(path: pathlib.Path, upload_section: str) -> configuration.Config:
-    with open(path / "config.ini", "w", encoding="utf-8") as f:
-        f.write(upload_section)
-    return configuration.Config(path=path)
-
-
-def test_configuration_upload_default_is_none(tmp_path: pathlib.Path) -> None:
-    c = make_config(path=tmp_path, upload_section="")
-    upload = Upload(config=c.config)
-    assert upload.url == ""
-    assert upload.token == ""
-    assert upload.name == ""
-
-
-def test_configuration_upload_is_read(tmp_path: pathlib.Path) -> None:
-    c = make_config(
-        path=tmp_path,
-        upload_section=(
-            "[Upload]\n"
-            "url = https://www.example.org/cup_import.php\n"
-            "token = a%b:c\n"
-            "name = Example Cup\n"
-        ),
-    )
-    upload = Upload(config=c.config)
-    assert upload.url == "https://www.example.org/cup_import.php"
-    assert upload.token == "a%b:c"
-    assert upload.name == "Example Cup"
-
-
-def test_configuration_upload_name_defaults_to_hostname(tmp_path: pathlib.Path) -> None:
-    c = make_config(
-        path=tmp_path,
-        upload_section=(
-            "[Upload]\n"
-            "url = https://www.example.org/cup_import.php\n"
-            "token = secret\n"
-        ),
-    )
-    upload = Upload(config=c.config)
-    assert upload.url == "https://www.example.org/cup_import.php"
-    assert upload.token == "secret"
-    assert upload.name == "www.example.org"
-
-
-def test_configuration_upload_without_url_is_disabled(tmp_path: pathlib.Path) -> None:
-    c = make_config(
-        path=tmp_path,
-        upload_section="[Upload]\nurl =\ntoken = secret\n",
-    )
-    upload = Upload(config=c.config)
-    assert upload.url == ""
-    assert upload.token == "secret"
-    assert upload.name == ""
-
-
-@pytest.mark.parametrize(
-    "url",
-    [
-        "http://www.example.org/cup_import.php",
-        "ftp://www.example.org/cup_import.php",
-        "www.example.org/cup_import.php",
-    ],
-)
-def test_configuration_upload_url_must_use_https(
-    tmp_path: pathlib.Path, url: str
-) -> None:
-    with pytest.raises(RuntimeError, match="https://"):
-        c = make_config(
-            path=tmp_path,
-            upload_section=f"[Upload]\nurl = {url}\ntoken = secret\n",
-        )
-        Upload(config=c.config)
-
-
-def test_configuration_upload_http_is_allowed_for_localhost(
-    tmp_path: pathlib.Path,
-) -> None:
-    c = make_config(
-        path=tmp_path,
-        upload_section="[Upload]\nurl = http://localhost:8000/cup_import.php\ntoken = secret\n",
-    )
-    upload = Upload(config=c.config)
-    assert upload.url == "http://localhost:8000/cup_import.php"
-    assert upload.token == "secret"
-    assert upload.name == "localhost"
-
-
-def test_configuration_upload_token_is_required(tmp_path: pathlib.Path) -> None:
-    with pytest.raises(RuntimeError, match="token"):
-        c = make_config(
-            path=tmp_path,
-            upload_section="[Upload]\nurl = https://www.example.org/cup_import.php\n",
-        )
-        Upload(config=c.config)

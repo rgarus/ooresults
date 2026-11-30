@@ -78,6 +78,7 @@ _entries_add_status = t("entries_add_status.html")
 _entries_import_status = t("entries_import_status.html")
 _entries_tab_content = t("entries_tab_content.html")
 _entries_table = t("entries_table.html")
+_entries_upload = t("entries_upload.html")
 _events_tab_content = t("events_tab_content.html")
 _events_table = t("events_table.html")
 _main = t("main.html")
@@ -205,6 +206,10 @@ def entries_import_status(
     )
 
 
+def entries_upload(event: EventType, upload_name: str) -> str:
+    return _entries_upload.render(event=event, upload_name=upload_name)
+
+
 def events_table(events: list[EventType]) -> str:
     return _events_table.render(events=events)
 
@@ -253,14 +258,14 @@ def root(results_table: Optional[str]) -> str:
     return _root.render(results_table=results_table)
 
 
-def main(events: list[EventType], upload_name: Optional[str] = None) -> str:
+def main(events: list[EventType], upload_action: bool = False) -> str:
     events_table = _events_table.render(events=events)
     events_tab = _events_tab_content.render(events_table=events_table)
     entries_table = _entries_table.render(
         event=None, view="entries", view_entries_list=[], columns=set()
     )
     entries_tab = _entries_tab_content.render(
-        entries_table=entries_table, upload_name=upload_name
+        entries_table=entries_table, upload_action=upload_action
     )
     classes_table = _classes_table.render(event=None, classes=[])
     classes_tab = _classes_tab_content.render(classes_table=classes_table)

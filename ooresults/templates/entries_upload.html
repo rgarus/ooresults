@@ -1,0 +1,38 @@
+## event: EventType
+## upload_name: str
+
+<!-- The Modal -->
+<div class="modal" id="entr.uploadDialog">
+  <!-- Modal content -->
+  <div class="modal-content">
+    <span class="close" onclick="document.getElementById('entr.uploadDialog').style.display='none'">&times;</span>
+    <form id="entr.upload.form" class="form-container" onsubmit="document.getElementById('entr.uploadConfirmDialog').style.display='flex'; return false;">
+      <p>Upload</p>
+      <div>
+        <input id="entr_radio_upload_1" name="entr_upload" type="radio" value="entr.upload.1"
+               onchange="updateDisplayedParams('entr_upload_1')" required checked/>
+        <label for="entr_radio_upload_1">Upload to ${upload_name}</label>
+      </div>
+      <p>Settings</p>
+      <div id="entr_upload">
+        <div id="entr_upload_1" class="params">
+        </div>
+      </div>
+      <p></p>
+      <p></p>
+      <button id="entr.uploadSubmit" type="submit" class="btn">Upload</button>
+      <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadDialog').style.display='none'">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- Confirmation modal -->
+<div class="modal-confirm" id="entr.uploadConfirmDialog">
+  <div class="modal-content-confirm">
+    <span class="close" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">&times;</span>
+    <p>Confirm:</p>
+    <p>Upload the results of the event <b>${event.name}</b> to ${upload_name}?</p>
+    <button type="button" class="btn" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'; entr_submitUpload();">Upload</button>
+    <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">Cancel</button>
+  </div>
+</div>

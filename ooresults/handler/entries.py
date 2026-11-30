@@ -456,6 +456,22 @@ def collect_unassigned_si_results(entries: list[EntryType]) -> dict[int, str]:
     return unassigned_results
 
 
+@bottle.post("/entry/fill_upload_form")
+def post_fill_upload_form() -> str | bottle.HTTPResponse:
+    """Query data to fill upload form."""
+    try:
+        data = bottle.request.forms
+        event_id = int(data.event_id) if data.event_id != "" else -1
+        event = model.events.get_event(id=event_id)
+    except EventNotFoundError:
+        return bottle.HTTPResponse(status=409, body="Event deleted")
+
+    if result_upload.upload is None or not result_upload.upload.name:
+        return bottle.HTTPResponse(status=409, body="No upload target configured")
+    else:
+        return render.entries_upload(event=event, upload_name=result_upload.upload.name)
+
+
 @bottle.post("/entry/fill_edit_form")
 def post_fill_edit_form() -> str | bottle.HTTPResponse:
     """Query data to fill add or edit form."""
