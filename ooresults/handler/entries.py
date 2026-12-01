@@ -317,13 +317,7 @@ def post_upload() -> str | bottle.HTTPResponse:
             event, class_results = model.results.event_class_results(event_id=event_id)
             content = iof_result_list.create_result_list(event, class_results)
             answer = upload.upload(content=content)
-            return json.dumps(
-                {
-                    "ok": answer.ok,
-                    "message": answer.message,
-                    "review_url": answer.review_url,
-                }
-            )
+            return upload.to_html(answer=answer)
         else:
             return bottle.HTTPResponse(status=409, body="entr_upload is incorrect")
     except ValueError:

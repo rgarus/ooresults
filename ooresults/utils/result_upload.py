@@ -38,6 +38,8 @@ from typing import Optional
 from urllib.parse import urlsplit
 
 import requests
+from lxml import etree
+from lxml.builder import E
 
 
 TOKEN_HEADER = "X-Upload-Token"
@@ -171,6 +173,23 @@ class Upload:
             message=message,
             review_url=review_url,
         )
+
+    def to_html(self, answer: UploadAnswer) -> str:
+        ok = "Upload successful:" if answer.ok else "Upload failed:"
+
+        c = E.div(E.p(f"{ok} {answer.message}"))
+        if answer.review_url:
+            c.append(
+                E.p(
+                    E.a(
+                        "Open review page",
+                        href=answer.review_url,
+                        target="_blank",
+                        rel="noopener noreferrer",
+                    )
+                )
+            )
+        return etree.tostring(c, encoding="unicode")
 
 
 upload: Optional[Upload] = None

@@ -40,6 +40,7 @@ from ooresults.repo.repo import EventNotFoundError
 from ooresults.utils import result_upload
 from ooresults.utils.result_upload import Upload
 from ooresults.utils.result_upload import UploadAnswer
+from tests.templates.conftest import Html
 
 
 URL = "http://127.0.0.1:8080/cup_import.php"
@@ -201,6 +202,39 @@ def test_upload_connection_refused() -> None:
     )
 
 
+def test_render_answer_if_ok_is_true_and_rewiew_url_is_undefined() -> None:
+    upload = Upload(config=configparser.ConfigParser())
+    answer = result_upload.UploadAnswer(ok=True, message="test", review_url=None)
+
+    html = Html(text=upload.to_html(answer=answer))
+    p_list = html.findall(path=".//div/p")
+    assert len(p_list) == 1
+    assert p_list[0].text == "Upload successful: test"
+
+
+def test_render_answer_if_ok_is_false_and_rewiew_url_is_undefined() -> None:
+    upload = Upload(config=configparser.ConfigParser())
+    answer = result_upload.UploadAnswer(ok=False, message="test", review_url=None)
+
+    html = Html(text=upload.to_html(answer=answer))
+    p_list = html.findall(path=".//div/p")
+    assert len(p_list) == 1
+    assert p_list[0].text == "Upload failed: test"
+
+
+def test_render_answer_if_rewiew_url_is_defined() -> None:
+    upload = Upload(config=configparser.ConfigParser())
+    answer = result_upload.UploadAnswer(ok=True, message="test", review_url="abc")
+
+    html = Html(text=upload.to_html(answer=answer))
+    p_list = html.findall(path=".//div/p")
+    assert len(p_list) == 2
+    assert p_list[0].text == "Upload successful: test"
+
+    a = p_list[1].find(path=".//a")
+    assert a is not None and a.attrib["href"] == "abc"
+
+
 #
 # handler /entry/upload
 #
@@ -283,11 +317,14 @@ def test_handler_upload_sends_iof_result_list() -> None:
         response = post_upload(event_id="3")
 
     event_class_results.assert_called_once_with(event_id=3)
-    assert json.loads(response) == {
-        "ok": True,
-        "message": "52 results received",
-        "review_url": "https://x.org/r",
-    }
+
+    html = Html(text=response)
+    p_list = html.findall(path=".//div/p")
+    assert len(p_list) == 2
+    assert p_list[0].text == "Upload successful: 52 results received"
+    a = p_list[1].find(path=".//a")
+    assert a is not None and a.attrib["href"] == "https://x.org/r"
+
     assert sent["content"] is not None
     root = etree.fromstring(sent["content"])
     ns = {"iof": "http://www.orienteering.org/datastandard/3.0"}
