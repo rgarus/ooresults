@@ -27,6 +27,7 @@ from typing import Optional
 import tzlocal
 
 from ooresults import model
+from ooresults.imports.types.entry_dict import EntryDict
 from ooresults.model import cached_result
 from ooresults.otypes import result_type
 from ooresults.otypes.class_params import ClassParams
@@ -38,7 +39,6 @@ from ooresults.otypes.result_type import PersonRaceResult
 from ooresults.otypes.result_type import ResultStatus
 from ooresults.otypes.result_type import SplitTime
 from ooresults.otypes.start_type import PersonRaceStart
-from ooresults.plugins.import_types.entry_dict import EntryDict
 from ooresults.repo import repo
 from ooresults.repo.repo import TransactionMode
 from ooresults.utils.rental_cards import is_rental_card

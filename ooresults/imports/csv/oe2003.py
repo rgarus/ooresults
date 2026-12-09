@@ -24,6 +24,7 @@ from datetime import timedelta
 import clevercsv as csv
 from unidecode import unidecode
 
+from ooresults.imports.types.entry_dict import EntryDict
 from ooresults.otypes import result_type
 from ooresults.otypes import start_type
 from ooresults.otypes.class_type import ClassInfoType
@@ -31,7 +32,6 @@ from ooresults.otypes.competitor_type import Sex
 from ooresults.otypes.entry_type import EntryType
 from ooresults.otypes.result_type import ResultStatus
 from ooresults.otypes.result_type import SpStatus
-from ooresults.plugins.import_types.entry_dict import EntryDict
 
 
 def cp1252(value: str) -> str:

@@ -27,6 +27,8 @@ import iso8601
 from lxml import etree
 from lxml.builder import ElementMaker
 
+from ooresults.imports.types.entry_dict import EntryDict
+from ooresults.imports.types.event_dict import EventDict
 from ooresults.otypes import result_type
 from ooresults.otypes import start_type
 from ooresults.otypes.class_type import ORGANIZER_CLASS_NAMES
@@ -36,11 +38,9 @@ from ooresults.otypes.entry_type import RankedEntryType
 from ooresults.otypes.event_type import EventType
 from ooresults.otypes.result_type import ResultStatus
 from ooresults.otypes.result_type import SpStatus
-from ooresults.plugins.import_types.entry_dict import EntryDict
-from ooresults.plugins.import_types.event_dict import EventDict
 
 
-schema_file = pathlib.Path(__file__).parent.parent / "schema" / "IOF.xsd"
+schema_file = pathlib.Path(__file__).parent.parent.parent / "schema" / "IOF.xsd"
 xml_schema = etree.XMLSchema(etree.parse(str(schema_file)))
 
 

@@ -20,11 +20,11 @@
 from typing import Optional
 
 from ooresults import model
+from ooresults.imports.types.competitor_dict import CompetitorDict
 from ooresults.model import cached_result
 from ooresults.otypes.competitor_type import CompetitorBaseDataType
 from ooresults.otypes.competitor_type import CompetitorType
 from ooresults.otypes.competitor_type import Sex
-from ooresults.plugins.import_types.competitor_dict import CompetitorDict
 from ooresults.repo.repo import TransactionMode
 
 

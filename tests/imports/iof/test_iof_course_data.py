@@ -25,11 +25,11 @@ import pytest
 from lxml import etree
 
 import ooresults
+from ooresults.imports.iof import iof_course_data
 from ooresults.otypes.class_params import ClassParams
 from ooresults.otypes.class_type import ClassInfoType
 from ooresults.otypes.course_type import CourseType
 from ooresults.otypes.event_type import EventType
-from ooresults.plugins import iof_course_data
 
 
 schema_file = Path(ooresults.__file__).parent / "schema" / "IOF.xsd"

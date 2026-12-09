@@ -24,9 +24,9 @@ import pytest
 from lxml import etree
 
 import ooresults
+from ooresults.imports.iof import iof_class_list
 from ooresults.otypes.class_params import ClassParams
 from ooresults.otypes.class_type import ClassInfoType
-from ooresults.plugins import iof_class_list
 
 
 schema_file = Path(ooresults.__file__).parent / "schema" / "IOF.xsd"
