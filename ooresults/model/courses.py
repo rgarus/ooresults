@@ -20,12 +20,12 @@
 from typing import Optional
 
 from ooresults import model
+from ooresults.imports.types.course_dict import ClassCourseAssignmentDict
+from ooresults.imports.types.course_dict import CourseDict
 from ooresults.model import cached_result
 from ooresults.otypes.class_params import ClassParams
 from ooresults.otypes.class_type import ClassInfoType
 from ooresults.otypes.course_type import CourseType
-from ooresults.plugins.import_types.course_dict import ClassCourseAssignmentDict
-from ooresults.plugins.import_types.course_dict import CourseDict
 from ooresults.repo.repo import TransactionMode
 
 

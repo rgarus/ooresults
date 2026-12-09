@@ -24,9 +24,9 @@ import pytest
 from lxml import etree
 
 import ooresults
+from ooresults.imports.iof import iof_competitor_list
 from ooresults.otypes.competitor_type import CompetitorType
 from ooresults.otypes.competitor_type import Sex
-from ooresults.plugins import iof_competitor_list
 
 
 schema_file = Path(ooresults.__file__).parent / "schema" / "IOF.xsd"

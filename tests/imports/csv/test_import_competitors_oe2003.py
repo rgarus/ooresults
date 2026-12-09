@@ -20,12 +20,12 @@
 from datetime import datetime
 from datetime import timezone
 
+from ooresults.imports.csv.oe2003 import parse
 from ooresults.otypes import result_type
 from ooresults.otypes import start_type
 from ooresults.otypes.competitor_type import Sex
 from ooresults.otypes.result_type import ResultStatus
 from ooresults.otypes.result_type import SpStatus
-from ooresults.plugins.oe2003 import parse
 
 
 header = [

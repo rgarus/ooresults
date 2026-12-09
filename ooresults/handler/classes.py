@@ -25,9 +25,9 @@ import bottle
 import tzlocal
 
 from ooresults import model
+from ooresults.imports.iof import iof_class_list
 from ooresults.otypes.class_params import ClassParams
 from ooresults.otypes.class_params import VoidedLeg
-from ooresults.plugins import iof_class_list
 from ooresults.repo.repo import ClassUsedError
 from ooresults.repo.repo import ConstraintError
 from ooresults.repo.repo import EventNotFoundError

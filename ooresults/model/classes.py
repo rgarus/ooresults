@@ -20,11 +20,11 @@
 from typing import Optional
 
 from ooresults import model
+from ooresults.imports.types.class_dict import ClassDict
 from ooresults.model import cached_result
 from ooresults.otypes.class_params import ClassParams
 from ooresults.otypes.class_type import ClassInfoType
 from ooresults.otypes.class_type import ClassType
-from ooresults.plugins.import_types.class_dict import ClassDict
 from ooresults.repo.repo import TransactionMode
 
 

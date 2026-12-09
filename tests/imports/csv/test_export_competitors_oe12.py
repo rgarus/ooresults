@@ -19,21 +19,83 @@
 
 import datetime
 
+from ooresults.imports.csv import oe12
 from ooresults.otypes.class_params import ClassParams
 from ooresults.otypes.class_type import ClassInfoType
 from ooresults.otypes.competitor_type import Sex
 from ooresults.otypes.entry_type import EntryType
 from ooresults.otypes.result_type import PersonRaceResult
 from ooresults.otypes.result_type import ResultStatus
-from ooresults.plugins import oe2003
 
 
-header = "Stnr;Chip;Datenbank Id;Nachname;Vorname;Jg;G;Block;AK;Start;Ziel;Zeit;Wertung;Club-Nr.;Abk;Ort;Nat;Katnr;Kurz;Lang"
+header = (
+    "OE0001_V12;"
+    "Entry Id;"
+    "Stno;"
+    "XStno;"
+    "Chipno;"
+    "Database Id;"
+    "IOF Id;"
+    "Surname;"
+    "First name;"
+    "Birthdate;"
+    "YB;"
+    "S;"
+    "Block;"
+    "nc;"
+    "Start;"
+    "Finish;"
+    "Time;"
+    "Classifier;"
+    "Credit -;"
+    "Penalty +;"
+    "Comment;"
+    "Club no.;"
+    "Cl.name;"
+    "City;"
+    "Nat;"
+    "Location;"
+    "Region;"
+    "Cl. no.;"
+    "Short;"
+    "Long;"
+    "Entry cl. No;"
+    "Entry class (short);"
+    "Entry class (long);"
+    "Rank;"
+    "Ranking points;"
+    "Num1;"
+    "Num2;"
+    "Num3;"
+    "Text1;"
+    "Text2;"
+    "Text3;"
+    "Addr. surname;"
+    "Addr. first name;"
+    "Street;"
+    "Line2;"
+    "Zip;"
+    "Addr. city;"
+    "Phone;"
+    "Mobile;"
+    "Fax;"
+    "EMail;"
+    "Rented;"
+    "Start fee;"
+    "Paid;"
+    "Team id;"
+    "Team name;"
+    "Course no.;"
+    "Course;"
+    "km;"
+    "m;"
+    "Course controls"
+)
 encoding = "windows-1252"
 
 
 def test_separator_semicolon() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -46,13 +108,13 @@ def test_separator_semicolon() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;c;;n;v;;;;0;;;;;;;;;;;"
+    v1 = ";;1;;c;;;n;v;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
 
     assert content == bytes(header + "\r\n" + v1 + "\r\n", encoding=encoding)
 
 
 def test_quote_within_quotes() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -65,13 +127,13 @@ def test_quote_within_quotes() -> None:
         ],
         class_list=[],
     )
-    v1 = '1;c;;"n1""2";v;;;;0;;;;;;;;;;;'
+    v1 = ';;1;;c;;;"n1""2";v;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;'
 
     assert content == bytes(header + "\r\n" + v1 + "\r\n", encoding=encoding)
 
 
 def test_separator_within_quotes() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -84,13 +146,13 @@ def test_separator_within_quotes() -> None:
         ],
         class_list=[],
     )
-    v1 = '1;c;;"n1;2";v;;;;0;;;;;;;;;;;'
+    v1 = ';;1;;c;;;"n1;2";v;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;'
 
     assert content == bytes(header + "\r\n" + v1 + "\r\n", encoding=encoding)
 
 
 def test_newline_within_quotes() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -103,13 +165,13 @@ def test_newline_within_quotes() -> None:
         ],
         class_list=[],
     )
-    v1 = '1;c;;"n1\n2";v;;;;0;;;;;;;;;;;'
+    v1 = ';;1;;c;;;"n1\n2";v;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;'
 
     assert content == bytes(header + "\r\n" + v1 + "\r\n", encoding=encoding)
 
 
 def test_special_characters() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -122,13 +184,13 @@ def test_special_characters() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;c;;ÄÖÜßäüö;v;;;;0;;;;;;;;;;;"
+    v1 = ";;1;;c;;;ÄÖÜßäüö;v;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
 
     assert content == bytes(header + "\r\n" + v1 + "\r\n", encoding=encoding)
 
 
 def test_multiline() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -157,9 +219,9 @@ def test_multiline() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;c1;;n1;v1;;;;0;;;;;;;;;;;"
-    v2 = "2;c2;;n2;v2;;;;0;;;;;;;;;;;"
-    v3 = "3;c3;;n3;v3;;;;0;;;;;;;;;;;"
+    v1 = ";;1;;c1;;;n1;v1;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+    v2 = ";;2;;c2;;;n2;v2;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+    v3 = ";;3;;c3;;;n3;v3;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
 
     assert content == bytes(
         header + "\r\n" + v1 + "\r\n" + v2 + "\r\n" + v3 + "\r\n", encoding=encoding
@@ -167,7 +229,7 @@ def test_multiline() -> None:
 
 
 def test_year() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -197,11 +259,11 @@ def test_year() -> None:
         class_list=[],
     )
     v1 = (
-        "1;;;b;a;2006;;;0;;;;;;;;;;;"
+        ";;1;;;;;b;a;;2006;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "2;;;d;c;2000;;;0;;;;;;;;;;;"
+        ";;2;;;;;d;c;;2000;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "3;;;f;e;1941;;;0;;;;;;;;;;;"
+        ";;3;;;;;f;e;;1941;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
     )
 
@@ -209,7 +271,7 @@ def test_year() -> None:
 
 
 def test_sex() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -230,13 +292,18 @@ def test_sex() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;W;;0;;;;;;;;;;;" + "\r\n" + "2;;;d;c;;M;;0;;;;;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;F;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;M;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_not_competing() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -257,13 +324,18 @@ def test_not_competing() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;;;;;;;;" + "\r\n" + "2;;;d;c;;;;X;;;;;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;X;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_club() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -286,13 +358,18 @@ def test_club() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;;1;;OL1;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;;2;;OL2;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;;;;;1;;OL1;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;;;;;2;;OL2;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_club_not_exported_without_club_id() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -315,13 +392,18 @@ def test_club_not_exported_without_club_id() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;;2;;OL2;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;;;;;2;;OL2;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_class() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -368,9 +450,9 @@ def test_class() -> None:
         ],
     )
     v1 = (
-        "1;;;b;a;;;;0;;;;;;;;;1;Class_1;Class_1"
+        ";;1;;;;;b;a;;;;;0;;;;;;;;;;;;;;1;Class_1;Class_1;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "2;;;d;c;;;;0;;;;;;;;;2;Class_2;Class_2"
+        ";;2;;;;;d;c;;;;;0;;;;;;;;;;;;;;2;Class_2;Class_2;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
     )
 
@@ -378,7 +460,7 @@ def test_class() -> None:
 
 
 def test_class_short_name() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -425,9 +507,9 @@ def test_class_short_name() -> None:
         ],
     )
     v1 = (
-        "1;;;b;a;;;;0;;;;;;;;;1;C1;Class_1"
+        ";;1;;;;;b;a;;;;;0;;;;;;;;;;;;;;1;C1;Class_1;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "2;;;d;c;;;;0;;;;;;;;;2;C2;Class_2"
+        ";;2;;;;;d;c;;;;;0;;;;;;;;;;;;;;2;C2;Class_2;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
     )
 
@@ -441,7 +523,7 @@ def test_start_time() -> None:
     s2 = datetime.datetime(
         2020, 3, 1, 22, 50, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=1))
     )
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -463,9 +545,9 @@ def test_start_time() -> None:
         class_list=[],
     )
     v1 = (
-        "1;;;b;a;;;;0;10:00:15;;;;;;;;;;"
+        ";;1;;;;;b;a;;;;;0;10:00:15;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "2;;;d;c;;;;0;22:50:00;;;;;;;;;;"
+        ";;2;;;;;d;c;;;;;0;22:50:00;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
     )
 
@@ -479,7 +561,7 @@ def test_finish_time() -> None:
     f2 = datetime.datetime(
         2020, 3, 1, 22, 50, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=1))
     )
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -501,9 +583,9 @@ def test_finish_time() -> None:
         class_list=[],
     )
     v1 = (
-        "1;;;b;a;;;;0;;10:00:15;;;;;;;;;"
+        ";;1;;;;;b;a;;;;;0;;10:00:15;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "2;;;d;c;;;;0;;22:50:00;;;;;;;;;"
+        ";;2;;;;;d;c;;;;;0;;22:50:00;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
     )
 
@@ -511,7 +593,7 @@ def test_finish_time() -> None:
 
 
 def test_time() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -532,13 +614,18 @@ def test_time() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;0:05:01;;;;;;;;\r\n2;;;d;c;;;;0;;;2:13:20;;;;;;;;\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;0:05:01;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;2:13:20;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_ok() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -559,13 +646,18 @@ def test_status_ok() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;0;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;0;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_dns() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -586,13 +678,18 @@ def test_status_dns() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;1;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;1;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;1;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;1;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_dnf() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -613,13 +710,18 @@ def test_status_dnf() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;2;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;2;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;2;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;2;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_mp() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -640,13 +742,18 @@ def test_status_mp() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;3;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;3;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;3;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;3;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_disq() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -667,13 +774,18 @@ def test_status_disq() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;4;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;4;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;4;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;4;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_otl() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -694,13 +806,18 @@ def test_status_otl() -> None:
         ],
         class_list=[],
     )
-    v1 = "1;;;b;a;;;;0;;;;5;;;;;;;" + "\r\n" + "2;;;d;c;;;;0;;;;5;;;;;;;" + "\r\n"
+    v1 = (
+        ";;1;;;;;b;a;;;;;0;;;;5;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+        ";;2;;;;;d;c;;;;;0;;;;5;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+        "\r\n"
+    )
 
     assert content == bytes(header + "\r\n" + v1, encoding=encoding)
 
 
 def test_status_diacritic_characters_cp1252_encoding() -> None:
-    content = oe2003.create(
+    content = oe12.create(
         entries=[
             EntryType(
                 id=1,
@@ -733,11 +850,11 @@ def test_status_diacritic_characters_cp1252_encoding() -> None:
         class_list=[],
     )
     v1 = (
-        "1;;;Pavic;Núria;;;;0;;;;;1;;OC Kovac;;;;"
+        ";;1;;;;;Pavic;Núria;;;;;0;;;;;;;;1;;OC Kovac;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "2;;;Müller;Nuria Istenic;;;;0;;;;;2;;Futó Club;;;;"
+        ";;2;;;;;Müller;Nuria Istenic;;;;;0;;;;;;;;2;;Futó Club;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
-        "3;;;Hugo;Pattantyús;;;;0;;;;;3;;OC Ábrahám;;;;"
+        ";;3;;;;;Hugo;Pattantyús;;;;;0;;;;;;;;3;;OC Ábrahám;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
         "\r\n"
     )
 

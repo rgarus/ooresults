@@ -24,15 +24,15 @@ import iso8601
 from lxml import etree
 from lxml.builder import ElementMaker
 
+from ooresults.imports.types.course_dict import ClassCourseAssignmentDict
+from ooresults.imports.types.course_dict import CourseDict
+from ooresults.imports.types.event_dict import EventDict
 from ooresults.otypes.class_type import ClassInfoType
 from ooresults.otypes.course_type import CourseType
 from ooresults.otypes.event_type import EventType
-from ooresults.plugins.import_types.course_dict import ClassCourseAssignmentDict
-from ooresults.plugins.import_types.course_dict import CourseDict
-from ooresults.plugins.import_types.event_dict import EventDict
 
 
-schema_file = pathlib.Path(__file__).parent.parent / "schema" / "IOF.xsd"
+schema_file = pathlib.Path(__file__).parent.parent.parent / "schema" / "IOF.xsd"
 xml_schema = etree.XMLSchema(etree.parse(str(schema_file)))
 
 

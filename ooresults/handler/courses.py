@@ -22,7 +22,7 @@ import io
 import bottle
 
 from ooresults import model
-from ooresults.plugins import iof_course_data
+from ooresults.imports.iof import iof_course_data
 from ooresults.repo.repo import ConstraintError
 from ooresults.repo.repo import CourseUsedError
 from ooresults.repo.repo import EventNotFoundError

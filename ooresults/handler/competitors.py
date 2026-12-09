@@ -24,9 +24,9 @@ from typing import Optional
 import bottle
 
 from ooresults import model
+from ooresults.imports.iof import iof_competitor_list
 from ooresults.otypes.competitor_type import CompetitorType
 from ooresults.otypes.competitor_type import Sex
-from ooresults.plugins import iof_competitor_list
 from ooresults.repo.repo import CompetitorUsedError
 from ooresults.repo.repo import ConstraintError
 from ooresults.utils import render

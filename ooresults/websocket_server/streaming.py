@@ -31,8 +31,8 @@ from websockets.asyncio.client import connect
 from websockets.protocol import State
 
 from ooresults import model
+from ooresults.imports.iof import iof_result_list
 from ooresults.otypes.event_type import EventType
-from ooresults.plugins import iof_result_list
 from ooresults.repo.repo import EventNotFoundError
 from ooresults.websocket_server import streaming_status
 

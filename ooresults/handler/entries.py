@@ -31,16 +31,16 @@ import tzlocal
 import ooresults.pdf.result
 import ooresults.pdf.splittimes
 from ooresults import model
+from ooresults.imports.csv import oe12
+from ooresults.imports.csv import oe2003
+from ooresults.imports.csv.entries import text
+from ooresults.imports.iof import iof_entry_list
+from ooresults.imports.iof import iof_result_list
+from ooresults.imports.types.entry_dict import EntryDict
 from ooresults.otypes.competitor_type import Sex
 from ooresults.otypes.entry_type import EntryType
 from ooresults.otypes.entry_type import RankedEntryType
 from ooresults.otypes.result_type import ResultStatus
-from ooresults.plugins import iof_entry_list
-from ooresults.plugins import iof_result_list
-from ooresults.plugins import oe12
-from ooresults.plugins import oe2003
-from ooresults.plugins.import_types.entry_dict import EntryDict
-from ooresults.plugins.imports.entries import text
 from ooresults.repo.repo import ConstraintError
 from ooresults.repo.repo import EventNotFoundError
 from ooresults.utils import render

@@ -27,6 +27,8 @@ import pytest
 from lxml import etree
 
 import ooresults
+from ooresults.imports.iof import iof_result_list
+from ooresults.imports.iof.iof_result_list import ResultListStatus
 from ooresults.otypes import result_type
 from ooresults.otypes import start_type
 from ooresults.otypes.class_params import ClassParams
@@ -37,8 +39,6 @@ from ooresults.otypes.entry_type import RankedEntryType
 from ooresults.otypes.event_type import EventType
 from ooresults.otypes.result_type import ResultStatus
 from ooresults.otypes.result_type import SpStatus
-from ooresults.plugins import iof_result_list
-from ooresults.plugins.iof_result_list import ResultListStatus
 
 
 schema_file = Path(ooresults.__file__).parent / "schema" / "IOF.xsd"

@@ -23,11 +23,11 @@ import pathlib
 from lxml import etree
 from lxml.builder import ElementMaker
 
+from ooresults.imports.types.class_dict import ClassDict
 from ooresults.otypes.class_type import ClassInfoType
-from ooresults.plugins.import_types.class_dict import ClassDict
 
 
-schema_file = pathlib.Path(__file__).parent.parent / "schema" / "IOF.xsd"
+schema_file = pathlib.Path(__file__).parent.parent.parent / "schema" / "IOF.xsd"
 xml_schema = etree.XMLSchema(etree.parse(str(schema_file)))
 
 

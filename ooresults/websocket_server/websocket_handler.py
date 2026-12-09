@@ -40,12 +40,12 @@ from websockets.asyncio.server import ServerConnection
 from websockets.frames import CloseCode
 
 from ooresults import model
+from ooresults.imports.iof import iof_result_list
+from ooresults.imports.iof.iof_result_list import ResultListStatus
 from ooresults.otypes import result_type
 from ooresults.otypes.event_type import EventType
 from ooresults.otypes.result_type import ResultStatus
 from ooresults.otypes.result_type import SpStatus
-from ooresults.plugins import iof_result_list
-from ooresults.plugins.iof_result_list import ResultListStatus
 from ooresults.repo.repo import EventNotFoundError
 from ooresults.utils import render
 from ooresults.websocket_server import streaming_status

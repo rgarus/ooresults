@@ -24,11 +24,11 @@ from pathlib import Path
 from lxml import etree
 
 import ooresults
+from ooresults.imports.iof import iof_entry_list
 from ooresults.otypes.competitor_type import Sex
 from ooresults.otypes.entry_type import EntryType
 from ooresults.otypes.event_type import EventType
 from ooresults.otypes.result_type import PersonRaceResult
-from ooresults.plugins import iof_entry_list
 
 
 schema_file = Path(ooresults.__file__).parent / "schema" / "IOF.xsd"
