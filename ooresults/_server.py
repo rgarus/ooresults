@@ -43,6 +43,7 @@ import ooresults.handler.series
 import ooresults.handler.si1
 from ooresults import configuration
 from ooresults import model
+from ooresults.plugins import plugin_manager
 from ooresults.repo.sqlite_repo import SqliteRepo
 from ooresults.user import Users
 from ooresults.utils import render
@@ -59,10 +60,9 @@ def login() -> None:
 
 @bottle.route("/admin", method="GET")
 def admin() -> str:
-    upload = result_upload.upload
     return render.main(
         events=model.events.get_events(),
-        upload_action=upload is not None and upload.name != "",
+        upload_action=plugin_manager.upload is not None,
     )
 
 
@@ -150,10 +150,9 @@ def main() -> Optional[int]:
     try:
         config = configuration.Config(path=main_path)
 
-        upload = result_upload.Upload(config=config.config)
-        if upload.name:
-            result_upload.upload = upload
-            logging.info(f"Upload of results to {upload.url} enabled")
+        upl = result_upload.ResultUpload(config=config.config)
+        if upl.name():
+            plugin_manager.upload = upl
 
     except (RuntimeError, FileNotFoundError) as e:
         print(f'Error in file {str(main_path / "config.ini")}:')

@@ -41,6 +41,9 @@ import requests
 from lxml import etree
 from lxml.builder import E
 
+from ooresults.plugins.classes.upload import Answer
+from ooresults.plugins.classes.upload import Upload
+
 
 TOKEN_HEADER = "X-Upload-Token"
 
@@ -51,18 +54,38 @@ MAX_MESSAGE_LENGTH = 500
 
 
 @dataclasses.dataclass(frozen=True)
-class UploadAnswer:
+class ResultAnswer(Answer):
     ok: bool
     message: str
     review_url: Optional[str] = None
 
+    def to_html(self) -> str:
+        ok = "Upload successful:" if self.ok else "Upload failed:"
 
-class Upload:
+        c = E.div(E.p(f"{ok} {self.message}"))
+        if self.review_url:
+            c.append(
+                E.p(
+                    E.a(
+                        "Open review page",
+                        href=self.review_url,
+                        target="_blank",
+                        rel="noopener noreferrer",
+                    )
+                )
+            )
+        return etree.tostring(c, encoding="unicode")
+
+
+class ResultUpload(Upload):
     def __init__(self, config: configparser.ConfigParser) -> None:
-        self.url = ""
-        self.token = ""
-        self.name = ""
+        self._url = ""
+        self._token = ""
+        self._name = ""
         self._read_upload_section(config=config)
+
+    def name(self) -> str:
+        return self._name
 
     def _read_upload_section(self, config: configparser.ConfigParser) -> None:
         #  [Upload]  (optional)
@@ -74,14 +97,14 @@ class Upload:
             return None
 
         # raw: a token may contain "%" characters
-        self.url = config.get("Upload", "url", raw=True, fallback="").strip()
-        self.token = config.get("Upload", "token", raw=True, fallback="").strip()
-        self.name = config.get("Upload", "name", raw=True, fallback="").strip()
-        if self.url == "":
+        self._url = config.get("Upload", "url", raw=True, fallback="").strip()
+        self._token = config.get("Upload", "token", raw=True, fallback="").strip()
+        self._name = config.get("Upload", "name", raw=True, fallback="").strip()
+        if self._url == "":
             return None
 
         try:
-            parts = urlsplit(self.url)
+            parts = urlsplit(self._url)
             scheme, hostname = parts.scheme, parts.hostname
         except ValueError:
             scheme, hostname = "", None
@@ -93,24 +116,27 @@ class Upload:
             raise RuntimeError(
                 "Value of 'url' in section [Upload] must start with 'https://' (the token must not be sent unencrypted)"
             )
-        if self.token == "":
+        if self._token == "":
             raise RuntimeError("Section [Upload] requires a value for 'token'")
-        if not self.name:
-            self.name = hostname
+        if not self._name:
+            self._name = hostname
+
+        if self._name:
+            logging.info(f"Upload of results to {self._url} enabled")
         return None
 
-    def upload(self, content: bytes) -> UploadAnswer:
+    def upload(self, content: bytes) -> ResultAnswer:
         """Send content (an IOF 3.0 ResultList) to the upload target."""
-        host = urlsplit(self.url).hostname
-        logging.info(f"Upload of results to {self.url} ({len(content)} bytes)")
+        host = urlsplit(self._url).hostname
+        logging.info(f"Upload of results to {self._url} ({len(content)} bytes)")
         try:
             response = requests.post(
-                url=self.url,
+                url=self._url,
                 data=content,
                 headers={
                     "Content-Type": "application/xml; charset=utf-8",
                     "Accept": "application/json",
-                    TOKEN_HEADER: self.token,
+                    TOKEN_HEADER: self._token,
                 },
                 timeout=TIMEOUT,
                 # a redirect would turn the POST request into a GET request
@@ -118,16 +144,16 @@ class Upload:
                 allow_redirects=False,
             )
         except requests.exceptions.Timeout:
-            answer = UploadAnswer(ok=False, message=f"No answer from {host} (timeout).")
+            answer = ResultAnswer(ok=False, message=f"No answer from {host} (timeout).")
         except requests.exceptions.SSLError as e:
-            answer = UploadAnswer(ok=False, message=f"TLS error for {host}: {e}")
+            answer = ResultAnswer(ok=False, message=f"TLS error for {host}: {e}")
         except requests.exceptions.ConnectionError:
-            answer = UploadAnswer(
+            answer = ResultAnswer(
                 ok=False,
                 message=f"Cannot connect to {host}. Please check the internet connection.",
             )
         except requests.exceptions.RequestException as e:
-            answer = UploadAnswer(ok=False, message=f"Upload failed: {e}")
+            answer = ResultAnswer(ok=False, message=f"Upload failed: {e}")
         else:
             answer = self._evaluate(response=response, host=host)
 
@@ -136,10 +162,10 @@ class Upload:
 
     def _evaluate(
         self, response: requests.Response, host: Optional[str]
-    ) -> UploadAnswer:
+    ) -> ResultAnswer:
         if response.is_redirect:
             location = response.headers.get("Location", "")
-            return UploadAnswer(
+            return ResultAnswer(
                 ok=False,
                 message=f"{host} redirects to {location}. Please correct the url in the [Upload] section of config.ini.",
             )
@@ -151,7 +177,7 @@ class Upload:
 
         if not isinstance(data, dict):
             text = " ".join(response.text.split())[:200]
-            return UploadAnswer(
+            return ResultAnswer(
                 ok=False,
                 message=f"Unexpected answer from {host} (HTTP {response.status_code}): {text}",
             )
@@ -168,28 +194,8 @@ class Upload:
         ):
             review_url = None
 
-        return UploadAnswer(
+        return ResultAnswer(
             ok=data.get("ok") is True and response.status_code == 200,
             message=message,
             review_url=review_url,
         )
-
-    def to_html(self, answer: UploadAnswer) -> str:
-        ok = "Upload successful:" if answer.ok else "Upload failed:"
-
-        c = E.div(E.p(f"{ok} {answer.message}"))
-        if answer.review_url:
-            c.append(
-                E.p(
-                    E.a(
-                        "Open review page",
-                        href=answer.review_url,
-                        target="_blank",
-                        rel="noopener noreferrer",
-                    )
-                )
-            )
-        return etree.tostring(c, encoding="unicode")
-
-
-upload: Optional[Upload] = None

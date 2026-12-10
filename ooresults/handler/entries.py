@@ -41,10 +41,10 @@ from ooresults.otypes.competitor_type import Sex
 from ooresults.otypes.entry_type import EntryType
 from ooresults.otypes.entry_type import RankedEntryType
 from ooresults.otypes.result_type import ResultStatus
+from ooresults.plugins import plugin_manager
 from ooresults.repo.repo import ConstraintError
 from ooresults.repo.repo import EventNotFoundError
 from ooresults.utils import render
-from ooresults.utils import result_upload
 from ooresults.utils.globals import build_columns
 
 
@@ -303,8 +303,8 @@ def post_export() -> bytes | bottle.HTTPResponse:
 @bottle.post("/entry/upload")
 def post_upload() -> str | bottle.HTTPResponse:
     """Upload the results as IOF 3.0 ResultList to the configured server."""
-    upload = result_upload.upload
-    if upload is None:
+    upl = plugin_manager.upload
+    if upl is None:
         return bottle.HTTPResponse(
             status=409, body="Upload is not configured (section [Upload] in config.ini)"
         )
@@ -316,8 +316,7 @@ def post_upload() -> str | bottle.HTTPResponse:
         if data.entr_upload == "entr.upload.1":
             event, class_results = model.results.event_class_results(event_id=event_id)
             content = iof_result_list.create_result_list(event, class_results)
-            answer = upload.upload(content=content)
-            return upload.to_html(answer=answer)
+            return upl.upload(content=content).to_html()
         else:
             return bottle.HTTPResponse(status=409, body="entr_upload is incorrect")
     except ValueError:
@@ -460,10 +459,10 @@ def post_fill_upload_form() -> str | bottle.HTTPResponse:
     except EventNotFoundError:
         return bottle.HTTPResponse(status=409, body="Event deleted")
 
-    if result_upload.upload is None or not result_upload.upload.name:
-        return bottle.HTTPResponse(status=409, body="No upload target configured")
+    if plugin_manager.upload is not None and (name := plugin_manager.upload.name()):
+        return render.entries_upload(event=event, upload_name=name)
     else:
-        return render.entries_upload(event=event, upload_name=result_upload.upload.name)
+        return bottle.HTTPResponse(status=409, body="No upload target configured")
 
 
 @bottle.post("/entry/fill_edit_form")
