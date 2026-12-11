@@ -45,6 +45,7 @@ class Config:
         self.ssl_key = pathlib.Path.home() / ".ooresults" / "cert" / "privkey.pem"
         self.demo_reader = False
         self.import_stream = False
+        self.plugins: list[str] = []
 
         if self.config_file.exists():
             self.config.read(self.config_file)
@@ -78,7 +79,7 @@ class Config:
 
         try:
             self.demo_reader = self.config.getboolean(
-                "Server", "demo_reader", fallback=False
+                section="Server", option="demo_reader", fallback=False
             )
         except ValueError:
             raise RuntimeError(
@@ -87,12 +88,18 @@ class Config:
 
         try:
             self.import_stream = self.config.getboolean(
-                "Server", "import_stream", fallback=False
+                section="Server", option="import_stream", fallback=False
             )
         except ValueError:
             raise RuntimeError(
                 "Allowed values for 'import_stream' are 'true', 'false', 'on', 'off', 'yes', 'no'"
             )
+
+        plugins = self.config.get(section="Server", option="plugins", fallback=None)
+        if plugins:
+            self.plugins = [m for m in plugins.replace(" ", "").split(",") if m]
+            # remove duplicates
+            self.plugins = list(dict.fromkeys(self.plugins))
 
         # create cert files for localhost if files not exist
         if (

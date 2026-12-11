@@ -206,8 +206,8 @@ def entries_import_status(
     )
 
 
-def entries_upload(event: EventType, upload_name: str) -> str:
-    return _entries_upload.render(event=event, upload_name=upload_name)
+def entries_upload(event: EventType, upload_names: list[str]) -> str:
+    return _entries_upload.render(event=event, upload_names=upload_names)
 
 
 def events_table(events: list[EventType]) -> str:

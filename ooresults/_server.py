@@ -48,7 +48,6 @@ from ooresults.repo.sqlite_repo import SqliteRepo
 from ooresults.user import Users
 from ooresults.utils import render
 from ooresults.utils import rental_cards
-from ooresults.utils import result_upload
 from ooresults.websocket_server.websocket_server import WebSocketServer
 
 
@@ -62,7 +61,7 @@ def login() -> None:
 def admin() -> str:
     return render.main(
         events=model.events.get_events(),
-        upload_action=plugin_manager.upload is not None,
+        upload_action=plugin_manager.upload != [],
     )
 
 
@@ -149,10 +148,9 @@ def main() -> Optional[int]:
 
     try:
         config = configuration.Config(path=main_path)
-
-        upl = result_upload.ResultUpload(config=config.config)
-        if upl.name():
-            plugin_manager.upload = upl
+        plugin_manager.import_upload_plugins(
+            plugins=config.plugins, config=config.config
+        )
 
     except (RuntimeError, FileNotFoundError) as e:
         print(f'Error in file {str(main_path / "config.ini")}:')

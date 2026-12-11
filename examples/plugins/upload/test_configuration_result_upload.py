@@ -22,7 +22,11 @@ import pathlib
 import pytest
 
 from ooresults import configuration
-from ooresults.utils.result_upload import ResultUpload
+
+from .result_upload import ResultUpload
+
+
+SECTION = "Upload"
 
 
 def make_config(path: pathlib.Path, upload_section: str) -> configuration.Config:
@@ -43,7 +47,7 @@ def test_configuration_upload_is_read(tmp_path: pathlib.Path) -> None:
     c = make_config(
         path=tmp_path,
         upload_section=(
-            "[Upload]\n"
+            f"[{SECTION}]\n"
             "url = https://www.example.org/cup_import.php\n"
             "token = a%b:c\n"
             "name = Example Cup\n"
@@ -59,7 +63,7 @@ def test_configuration_upload_name_defaults_to_hostname(tmp_path: pathlib.Path) 
     c = make_config(
         path=tmp_path,
         upload_section=(
-            "[Upload]\n"
+            f"[{SECTION}]\n"
             "url = https://www.example.org/cup_import.php\n"
             "token = secret\n"
         ),
@@ -73,7 +77,7 @@ def test_configuration_upload_name_defaults_to_hostname(tmp_path: pathlib.Path) 
 def test_configuration_upload_without_url_is_disabled(tmp_path: pathlib.Path) -> None:
     c = make_config(
         path=tmp_path,
-        upload_section="[Upload]\nurl =\ntoken = secret\n",
+        upload_section=f"[{SECTION}]\nurl =\ntoken = secret\n",
     )
     upload = ResultUpload(config=c.config)
     assert upload._url == ""
@@ -95,7 +99,7 @@ def test_configuration_upload_url_must_use_https(
     with pytest.raises(RuntimeError, match="https://"):
         c = make_config(
             path=tmp_path,
-            upload_section=f"[Upload]\nurl = {url}\ntoken = secret\n",
+            upload_section=f"[{SECTION}]\nurl = {url}\ntoken = secret\n",
         )
         ResultUpload(config=c.config)
 
@@ -105,7 +109,7 @@ def test_configuration_upload_http_is_allowed_for_localhost(
 ) -> None:
     c = make_config(
         path=tmp_path,
-        upload_section="[Upload]\nurl = http://localhost:8000/cup_import.php\ntoken = secret\n",
+        upload_section=f"[{SECTION}]\nurl = http://localhost:8000/cup_import.php\ntoken = secret\n",
     )
     upload = ResultUpload(config=c.config)
     assert upload._url == "http://localhost:8000/cup_import.php"
@@ -117,6 +121,6 @@ def test_configuration_upload_token_is_required(tmp_path: pathlib.Path) -> None:
     with pytest.raises(RuntimeError, match="token"):
         c = make_config(
             path=tmp_path,
-            upload_section="[Upload]\nurl = https://www.example.org/cup_import.php\n",
+            upload_section=f"[{SECTION}]\nurl = https://www.example.org/cup_import.php\n",
         )
         ResultUpload(config=c.config)

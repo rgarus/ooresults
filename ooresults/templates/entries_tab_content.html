@@ -234,6 +234,10 @@
         }
     }
 
+    function entr_setUploadConfirmName(name) {
+        document.getElementById('entr.uploadConfirmName').textContent = name;
+    }
+
     function entr_comp_save() {
         document.getElementById('entr.addCompId').value = entr_comp_selected.dataset.id;
         document.getElementById('ent_firstName').value = entr_comp_selected.getElementsByTagName('TD')[0].innerHTML;

@@ -37,7 +37,7 @@ from ooresults.repo.repo import EventNotFoundError
 
 
 def bind_form(data: dict[str, str]) -> None:
-    default = {"event_id": "", "view": "entries", "entr_upload": "entr.upload.1"}
+    default = {"event_id": "", "view": "entries", "entr_upload": "0"}
     body = urllib.parse.urlencode(default | data).encode()
     bottle.request.bind(
         {
@@ -51,39 +51,43 @@ def bind_form(data: dict[str, str]) -> None:
 
 
 @pytest.fixture
-def mock_upload() -> Iterator[Mock]:
-    mock_a = mock.create_autospec(spec=upload.Answer, spec_set=True, instance=True)
-    mock_a.to_html.return_value = sentinel.to_html
+def mock_uploads() -> Iterator[list[Mock]]:
+    mocks = []
+    for i in range(3):
+        mock_a = mock.create_autospec(spec=upload.Answer, spec_set=True, instance=True)
+        mock_a.to_html.return_value = sentinel.to_html
 
-    mock_u = mock.create_autospec(spec=upload.Upload, spec_set=True, instance=True)
-    mock_u.name.return_value = sentinel.name
-    mock_u.upload.return_value = mock_a
+        mock_u = mock.create_autospec(spec=upload.Upload, spec_set=True, instance=True)
+        mock_u.name.return_value = sentinel.name
+        mock_u.upload.return_value = mock_a
+        mocks.append(mock_u)
 
-    with patch.object(target=plugin_manager, attribute="upload", new=mock_u):
-        yield mock_u
+    with patch.object(target=plugin_manager, attribute="upload", new=mocks):
+        yield mocks
 
 
 def test_handler_upload_not_configured() -> None:
     bind_form(data={"event_id": "3"})
 
-    with patch.object(target=plugin_manager, attribute="upload", new=None):
+    with patch.object(target=plugin_manager, attribute="upload", new=[]):
         response = entries.post_upload()
     assert isinstance(response, bottle.HTTPResponse)
     assert response.status_code == 409
 
 
-def test_handler_upload_without_selected_event(mock_upload: Mock) -> None:
+def test_handler_upload_without_selected_event(mock_uploads: list[Mock]) -> None:
     bind_form(data={"event_id": "null"})
 
     response = entries.post_upload()
 
-    mock_upload.assert_not_called()
+    for mock_upload in mock_uploads:
+        mock_upload.assert_not_called()
     assert isinstance(response, bottle.HTTPResponse)
     assert response.status_code == 409
     assert response.body == "No event selected"
 
 
-def test_handler_upload_event_deleted(mock_upload: Mock) -> None:
+def test_handler_upload_event_deleted(mock_uploads: list[Mock]) -> None:
     bind_form(data={"event_id": "3"})
 
     mock_results = mock.create_autospec(
@@ -101,14 +105,18 @@ def test_handler_upload_event_deleted(mock_upload: Mock) -> None:
         response = entries.post_upload()
 
     mock_results.assert_called_once_with(event_id=3)
-    mock_upload.assert_not_called()
+    for mock_upload in mock_uploads:
+        mock_upload.assert_not_called()
     assert isinstance(response, bottle.HTTPResponse)
     assert response.status_code == 409
     assert response.body == "Event deleted"
 
 
-def test_handler_upload_sends_iof_result_list(mock_upload: Mock) -> None:
-    bind_form(data={"event_id": "3"})
+@pytest.mark.parametrize("index", [0, 1, 2])
+def test_handler_upload_sends_iof_result_list(
+    index: int, mock_uploads: list[Mock]
+) -> None:
+    bind_form(data={"event_id": "3", "entr_upload": f"{index}"})
 
     EVENT = sentinel.event
     CLASS_RESULTS = sentinel.class_results
@@ -140,6 +148,10 @@ def test_handler_upload_sends_iof_result_list(mock_upload: Mock) -> None:
 
     mock_results.assert_called_once_with(event_id=3)
     mock_create_list.assert_called_once_with(event=EVENT, class_results=CLASS_RESULTS)
-    mock_upload.upload.assert_called_once_with(content=CONTENT)
-    mock_upload.upload.return_value.to_html.assert_called_once_with()
+    for i, mock_upload in enumerate(mock_uploads):
+        if i == index:
+            mock_upload.upload.assert_called_once_with(content=CONTENT)
+            mock_upload.upload.return_value.to_html.assert_called_once_with()
+        else:
+            mock_upload.assert_not_called()
     assert response is sentinel.to_html

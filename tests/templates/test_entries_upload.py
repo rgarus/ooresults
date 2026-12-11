@@ -40,22 +40,22 @@ def event() -> EventType:
 
 
 def test_upload_dialog(event: EventType) -> None:
-    html = Html(text=render.entries_upload(event=event, upload_name="Example Cup"))
+    html = Html(text=render.entries_upload(event=event, upload_names=["Example Cup"]))
     div = html.find(path=".//div[@id='entr.uploadDialog']")
     assert div.attrib["class"] == "modal"
 
-    assert html.find(path=".//input[@id='entr_radio_upload_1']") is not None
+    assert html.find(path=".//input[@id='entr_radio_upload_0']") is not None
     assert html.find(path=".//input[@name='entr_upload']") is not None
-    assert html.find(path=".//input[@value='entr.upload.1']") is not None
-    label = html.find(path=".//label[@for='entr_radio_upload_1']")
+    assert html.find(path=".//input[@value='0']") is not None
+    label = html.find(path=".//label[@for='entr_radio_upload_0']")
     assert label.text == "Upload to Example Cup"
 
 
 def test_upload_confirm_dialog(event: EventType) -> None:
-    html = Html(text=render.entries_upload(event=event, upload_name="Example Cup"))
+    html = Html(text=render.entries_upload(event=event, upload_names=["Example Cup"]))
     div = html.find(path=".//div[@id='entr.uploadConfirmDialog']")
     assert div.attrib["class"] == "modal-confirm"
+    assert div.find(path=".//span[@id='entr.uploadConfirmName']") is not None
 
     b = html.find(path=".//div[@id='entr.uploadConfirmDialog']//b")
     assert b.text == "Test-Lauf 1"
-    assert b.tail == " to Example Cup?"

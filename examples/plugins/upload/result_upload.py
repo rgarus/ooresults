@@ -60,9 +60,12 @@ class ResultAnswer(Answer):
     review_url: Optional[str] = None
 
     def to_html(self) -> str:
-        ok = "Upload successful:" if self.ok else "Upload failed:"
+        c = E.div()
+        if self.ok:
+            c.append(E.p(f"Upload successful: {self.message}"))
+        else:
+            c.append(E.p(f"Upload failed: {self.message}", style="color: red"))
 
-        c = E.div(E.p(f"{ok} {self.message}"))
         if self.review_url:
             c.append(
                 E.p(
@@ -88,18 +91,20 @@ class ResultUpload(Upload):
         return self._name
 
     def _read_upload_section(self, config: configparser.ConfigParser) -> None:
-        #  [Upload]  (optional)
+        SECTION = "Upload"
+
+        #  [Upload]
         #  url = https://www.example.org/import.php
         #  token = secret
         #  name = Example Cup
         #
-        if not config.has_section("Upload"):
+        if not config.has_section(SECTION):
             return None
 
         # raw: a token may contain "%" characters
-        self._url = config.get("Upload", "url", raw=True, fallback="").strip()
-        self._token = config.get("Upload", "token", raw=True, fallback="").strip()
-        self._name = config.get("Upload", "name", raw=True, fallback="").strip()
+        self._url = config.get(SECTION, "url", raw=True, fallback="").strip()
+        self._token = config.get(SECTION, "token", raw=True, fallback="").strip()
+        self._name = config.get(SECTION, "name", raw=True, fallback="").strip()
         if self._url == "":
             return None
 
@@ -110,14 +115,14 @@ class ResultUpload(Upload):
             scheme, hostname = "", None
         if hostname is None or scheme not in ("http", "https"):
             raise RuntimeError(
-                "Value of 'url' in section [Upload] must be an address starting with 'https://'"
+                f"Value of 'url' in section [{SECTION}] must be an address starting with 'https://'"
             )
         if scheme == "http" and hostname not in ("localhost", "127.0.0.1", "::1"):
             raise RuntimeError(
-                "Value of 'url' in section [Upload] must start with 'https://' (the token must not be sent unencrypted)"
+                f"Value of 'url' in section [{SECTION}] must start with 'https://' (the token must not be sent unencrypted)"
             )
         if self._token == "":
-            raise RuntimeError("Section [Upload] requires a value for 'token'")
+            raise RuntimeError(f"Section [{SECTION}] requires a value for 'token'")
         if not self._name:
             self._name = hostname
 

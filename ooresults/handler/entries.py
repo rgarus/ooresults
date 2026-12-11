@@ -303,22 +303,23 @@ def post_export() -> bytes | bottle.HTTPResponse:
 @bottle.post("/entry/upload")
 def post_upload() -> str | bottle.HTTPResponse:
     """Upload the results as IOF 3.0 ResultList to the configured server."""
-    upl = plugin_manager.upload
-    if upl is None:
+    data = bottle.request.forms
+    try:
+        upl = plugin_manager.upload
+        index = int(data.entr_upload) if data.entr_upload != "" else -1
+
+        if index >= len(upl):
+            return bottle.HTTPResponse(status=409, body="entr_upload is incorrect")
+    except ValueError:
         return bottle.HTTPResponse(
             status=409, body="Upload is not configured (section [Upload] in config.ini)"
         )
 
-    data = bottle.request.forms
     try:
         event_id = int(data.event_id) if data.event_id != "" else -1
-
-        if data.entr_upload == "entr.upload.1":
-            event, class_results = model.results.event_class_results(event_id=event_id)
-            content = iof_result_list.create_result_list(event, class_results)
-            return upl.upload(content=content).to_html()
-        else:
-            return bottle.HTTPResponse(status=409, body="entr_upload is incorrect")
+        event, class_results = model.results.event_class_results(event_id=event_id)
+        content = iof_result_list.create_result_list(event, class_results)
+        return upl[index].upload(content=content).to_html()
     except ValueError:
         return bottle.HTTPResponse(status=409, body="No event selected")
     except EventNotFoundError:
@@ -459,8 +460,9 @@ def post_fill_upload_form() -> str | bottle.HTTPResponse:
     except EventNotFoundError:
         return bottle.HTTPResponse(status=409, body="Event deleted")
 
-    if plugin_manager.upload is not None and (name := plugin_manager.upload.name()):
-        return render.entries_upload(event=event, upload_name=name)
+    names = [upl.name() for upl in plugin_manager.upload]
+    if names:
+        return render.entries_upload(event=event, upload_names=names)
     else:
         return bottle.HTTPResponse(status=409, body="No upload target configured")
 

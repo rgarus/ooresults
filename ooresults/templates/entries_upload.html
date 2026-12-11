@@ -1,5 +1,6 @@
 ## event: EventType
-## upload_name: str
+## upload_names: list[str]
+
 
 <!-- The Modal -->
 <div class="modal" id="entr.uploadDialog">
@@ -8,16 +9,20 @@
     <span class="close" onclick="document.getElementById('entr.uploadDialog').style.display='none'">&times;</span>
     <form id="entr.upload.form" class="form-container" onsubmit="document.getElementById('entr.uploadConfirmDialog').style.display='flex'; return false;">
       <p>Upload</p>
-      <div>
-        <input id="entr_radio_upload_1" name="entr_upload" type="radio" value="entr.upload.1"
-               onchange="updateDisplayedParams('entr_upload_1')" required checked/>
-        <label for="entr_radio_upload_1">Upload to ${upload_name}</label>
-      </div>
-      <p>Settings</p>
-      <div id="entr_upload">
-        <div id="entr_upload_1" class="params">
+      % for i, upload_name in enumerate(upload_names):
+        <div>
+          <input id="entr_radio_upload_${i}" name="entr_upload" type="radio" value="${i}"
+                 onchange="updateDisplayedParams('entr_upload_${i}'); entr_setUploadConfirmName('${upload_name}')" required/>
+          <label for="entr_radio_upload_${i}">Upload to ${upload_name}</label>
         </div>
-      </div>
+      % endfor
+      <p>Settings</p>
+      % for i, _ in enumerate(upload_names):
+        <div id="entr_upload">
+          <div id="entr_upload_${i}" class="params">
+          </div>
+        </div>
+      % endfor
       <p></p>
       <p></p>
       <button id="entr.uploadSubmit" type="submit" class="btn">Upload</button>
@@ -31,7 +36,7 @@
   <div class="modal-content-confirm">
     <span class="close" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">&times;</span>
     <p>Confirm:</p>
-    <p>Upload the results of the event <b>${event.name}</b> to ${upload_name}?</p>
+    <p>Upload the results of the event <b>${event.name}</b> to <span id="entr.uploadConfirmName"></span>?</p>
     <button type="button" class="btn" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'; entr_submitUpload();">Upload</button>
     <button type="button" class="btn cancel" onclick="document.getElementById('entr.uploadConfirmDialog').style.display='none'">Cancel</button>
   </div>

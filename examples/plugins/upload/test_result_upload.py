@@ -28,13 +28,14 @@ import requests
 from requests import Response
 from requests.structures import CaseInsensitiveDict
 
-from ooresults.utils.result_upload import ResultAnswer
-from ooresults.utils.result_upload import ResultUpload
 from tests.templates.conftest import Html
+
+from .result_upload import ResultAnswer
+from .result_upload import ResultUpload
 
 
 URL = "http://127.0.0.1:8080/cup_import.php"
-POST = "ooresults.utils.result_upload.requests.post"
+POST = "examples.plugins.upload.result_upload.requests.post"
 
 
 def target(url: str) -> ResultUpload:
