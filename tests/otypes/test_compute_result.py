@@ -18,8 +18,8 @@
 
 
 import copy
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 import pytest
 
@@ -50,10 +50,10 @@ def test_given_result_status_is_otl_dsq_when_compute_result_then_result_status_i
     status: ResultStatus,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -115,9 +115,9 @@ def test_given_no_controls_and_status_is_not_inactive_active_finished_then_resul
     status: ResultStatus,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls: list[str] = []
     result = PersonRaceResult(
@@ -171,9 +171,9 @@ def test_given_no_controls_but_punches_and_status_inactive_active_finished_then_
     status_new: ResultStatus,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls: list[str] = []
     result = PersonRaceResult(
@@ -355,10 +355,10 @@ def test_compute_result_status_no_start_time(
     otype: str,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -408,10 +408,10 @@ def test_compute_result_status_no_finish_time(
     otype: str,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -507,10 +507,10 @@ def test_given_no_punches_and_status_is_inactive_when_compute_result_then_new_st
 def test_given_no_controls_but_punches_when_compute_result_then_status_is_finished(
     otype: str,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
 
     controls: list[str] = []
     result = PersonRaceResult(
@@ -559,9 +559,9 @@ def test_compute_handicap_ok(
     female: bool,
     year_of_birth: int,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(
@@ -610,8 +610,8 @@ def test_compute_handicap_mp(
     female: bool,
     year_of_birth: int,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(
@@ -654,10 +654,10 @@ def test_compute_result_use_personal_start_time_if_using_start_control_is_no(
     otype: str,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(
@@ -706,10 +706,10 @@ def test_compute_result_use_mass_time_if_no_personal_start_time_and_using_start_
     otype: str,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(
@@ -759,10 +759,10 @@ def test_compute_result_use_punched_time_if_using_start_control_is_yes(
     otype: str,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(
@@ -812,9 +812,9 @@ def test_compute_result_use_personal_start_time_if_using_start_control_is_if_pun
     otype: str,
 ) -> None:
     time_limit = 60 if otype == "score" else None
-    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    p1 = datetime(2015, 1, 1, 12, 38, 50, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(

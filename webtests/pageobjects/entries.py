@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Final
 from typing import Literal
 from typing import Optional
-from typing import TypeVar
+from typing import Self
 from typing import overload
 
 from selenium import webdriver
@@ -39,14 +39,11 @@ from webtests.pageobjects.main import SelectCompetitorDialog
 from webtests.pageobjects.table import Table
 
 
-T1 = TypeVar("T1", bound="AddEntryDialog")
-
-
 class AddEntryDialog:
     def __init__(self, driver: webdriver.Remote) -> None:
         self.driver = driver
 
-    def wait(self: T1) -> T1:
+    def wait(self) -> Self:
         WebDriverWait(self.driver, 10).until(
             EC.visibility_of_element_located(locator=(By.ID, "entr.formAdd"))
         )
@@ -160,16 +157,13 @@ class AddEntryDialog:
         WebDriverWait(self.driver, 10).until(EC.invisibility_of_element(element=elem))
 
 
-T2 = TypeVar("T2", bound="StatusDialog")
-
-
 class StatusDialog:
     modal_dialog_id = "statusDialog"
 
     def __init__(self, driver: webdriver.Remote) -> None:
         self.driver = driver
 
-    def wait(self: T2) -> T2:
+    def wait(self) -> Self:
         WebDriverWait(self.driver, 10).until(
             EC.visibility_of_element_located(locator=(By.ID, self.modal_dialog_id))
         )

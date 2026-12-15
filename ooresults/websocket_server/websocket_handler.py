@@ -109,7 +109,7 @@ class WebSocketHandler:
             try:
                 await asyncio.wait_for(self.update_result.wait(), timeout=60)
                 self.update_result.clear()
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 pass
 
             try:

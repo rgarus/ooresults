@@ -17,9 +17,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+import csv
 import io
 
-import clevercsv as csv
 from unidecode import unidecode
 
 from ooresults.otypes.class_type import ClassInfoType

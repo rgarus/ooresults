@@ -18,7 +18,6 @@
 
 
 import datetime
-from datetime import timezone
 
 import pytest
 
@@ -116,7 +115,7 @@ def test_class_list_is_empty(event: EventType) -> None:
     assert len(rows) == 0
 
 
-S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.UTC)
 
 
 def test_class_list_is_not_empty(
@@ -284,7 +283,7 @@ def test_mass_start_is_defined(event: EventType, classes: list[ClassInfoType]) -
         hour=14,
         minute=30,
         second=0,
-        tzinfo=timezone.utc,
+        tzinfo=datetime.UTC,
     )
     html = Html(text=render.classes_table(event=event, classes=classes))
 

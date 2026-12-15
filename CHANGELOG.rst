@@ -5,6 +5,16 @@ Changelog
 [Unreleased]
 ------------
 
+Added
+^^^^^
+
+- Python 3.14 is now supported.
+
+Changed
+^^^^^^^
+
+- Python 3.10 is no longer supported.
+
 Fixed
 ^^^^^
 
@@ -78,7 +88,7 @@ Added
 Changed
 ^^^^^^^
 
-- Support for Python 3.9 has ended.
+- Python 3.9 is no longer supported.
 
 Fixed
 ^^^^^

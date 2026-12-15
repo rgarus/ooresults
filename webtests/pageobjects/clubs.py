@@ -18,7 +18,7 @@
 
 
 from typing import Optional
-from typing import TypeVar
+from typing import Self
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -30,14 +30,11 @@ from webtests.pageobjects.actions import Actions
 from webtests.pageobjects.table import Table
 
 
-T = TypeVar("T", bound="AddClubDialog")
-
-
 class AddClubDialog:
     def __init__(self, driver: webdriver.Remote) -> None:
         self.driver = driver
 
-    def wait(self: T) -> T:
+    def wait(self) -> Self:
         WebDriverWait(self.driver, 10).until(
             EC.visibility_of_element_located(locator=(By.ID, "clb.formAdd"))
         )
