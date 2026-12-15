@@ -51,7 +51,7 @@ Es hat folgende Eigenschaften:
 Installation
 ------------
 
-ooresults benötigt mindestens Python 3.10.
+ooresults benötigt mindestens Python 3.11.
 Der folgende Befehl installiert die neueste Version von ooresults und seine Abhängigkeiten aus dem Python Package Index:
 
 .. code-block::

@@ -17,8 +17,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 import pytest
 
@@ -57,11 +57,11 @@ def test_compute_result_status_ok(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 41, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 41, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -122,10 +122,10 @@ def test_compute_result_status_with_missing_punches(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103", "104"]
     result = PersonRaceResult(
@@ -188,15 +188,15 @@ def test_compute_result_status_ok_with_additionals(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -285,12 +285,12 @@ def test_compute_result_with_unknown_punch_times(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
     c1 = SplitTime.NO_TIME
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
     c3 = SplitTime.NO_TIME
     c4 = SplitTime.NO_TIME
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -356,9 +356,9 @@ def test_compute_result_with_unknown_punch_times(
 def test_compute_handicap_ok(
     time_limit: int, score_overtime: int, female: bool, year_of_birth: int
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 41, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 41, 7, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(
@@ -406,8 +406,8 @@ def test_compute_handicap_ok(
     "female, year_of_birth", [(True, 2000), (True, 1981), (False, 1941)]
 )
 def test_compute_handicap_mp(female: bool, year_of_birth: int) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101"]
     result = PersonRaceResult(

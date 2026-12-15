@@ -17,8 +17,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 import jsonschema
 import pytest
@@ -32,11 +32,11 @@ from ooresults.otypes.result_type import SpStatus
 
 
 def test_parse_with_start_time_and_with_finish_time() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -87,10 +87,10 @@ def test_parse_with_start_time_and_with_finish_time() -> None:
 
 
 def test_parse_without_start_time_and_with_finish_time() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -140,10 +140,10 @@ def test_parse_without_start_time_and_with_finish_time() -> None:
 
 
 def test_parse_with_start_time_and_without_finish_time() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -193,9 +193,9 @@ def test_parse_with_start_time_and_without_finish_time() -> None:
 
 
 def test_parse_without_start_time_and_without_finish_time() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -244,10 +244,10 @@ def test_parse_without_start_time_and_without_finish_time() -> None:
 
 
 def test_parse_with_clear_time() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    cl = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    cl = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -297,10 +297,10 @@ def test_parse_with_clear_time() -> None:
 
 
 def test_parse_with_check_time() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    ch = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    ch = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -350,9 +350,9 @@ def test_parse_with_check_time() -> None:
 
 
 def test_parse_without_controls() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",
@@ -385,16 +385,16 @@ def test_parse_without_controls() -> None:
 
 
 def test_parse_with_many_controls() -> None:
-    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=timezone.utc)
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    e1 = datetime(2015, 1, 1, 13, 0, 0, tzinfo=UTC)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     item = {
         "entryType": "cardRead",

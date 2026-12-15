@@ -17,8 +17,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 from ooresults.imports.csv.oe2003 import parse
 from ooresults.otypes import result_type
@@ -43,7 +43,7 @@ header = [
     "Abk",
     "Ort",
 ]
-tz = datetime.now(timezone.utc).astimezone().tzinfo
+tz = datetime.now(UTC).astimezone().tzinfo
 
 
 def test_separator_comma() -> None:

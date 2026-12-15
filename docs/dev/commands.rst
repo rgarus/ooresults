@@ -86,10 +86,10 @@ Testing the ooresults software
 
 The software should be tested for the following Python versions:
 
-- Python 3.10
 - Python 3.11
 - Python 3.12
 - Python 3.13
+- Python 3.14
 
 
 .. code-block::

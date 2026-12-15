@@ -171,7 +171,7 @@ class Streaming:
 
                         try:
                             await asyncio.wait_for(websocket.recv(), 30)
-                        except asyncio.TimeoutError:
+                        except TimeoutError:
                             # no data received, this is ok
                             pass
                         else:
@@ -182,7 +182,7 @@ class Streaming:
                             error = True
                             wait_time = 15
 
-                    except asyncio.TimeoutError:
+                    except TimeoutError:
                         # new state: ERROR
                         error = True
                         wait_time = 15

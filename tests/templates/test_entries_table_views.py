@@ -18,7 +18,6 @@
 
 
 import datetime
-from datetime import timezone
 
 import pytest
 
@@ -53,7 +52,7 @@ def event() -> EventType:
 TABLE_ID = "entr.table"
 
 
-S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.UTC)
 
 
 @pytest.fixture()

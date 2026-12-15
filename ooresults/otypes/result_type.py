@@ -21,8 +21,8 @@ from __future__ import annotations
 
 import dataclasses
 import enum
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 from typing import Any
 from typing import Optional
 
@@ -59,7 +59,7 @@ class SpStatus(enum.Enum):
 @fastclasses_json.dataclass_json(field_name_transform=caseconverter.camelcase)
 @dataclasses.dataclass
 class SplitTime(fastclasses_json.JSONMixin):
-    NO_TIME = datetime(1970, 1, 1, tzinfo=timezone.utc)
+    NO_TIME = datetime(1970, 1, 1, tzinfo=UTC)
 
     control_code: str
     punch_time: Optional[datetime] = None

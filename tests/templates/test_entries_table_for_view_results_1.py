@@ -18,7 +18,6 @@
 
 
 import datetime
-from datetime import timezone
 from typing import Optional
 
 import pytest
@@ -78,7 +77,7 @@ def test_entries_list_is_empty(event: EventType) -> None:
     assert len(rows) == 0
 
 
-S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.UTC)
 
 
 @pytest.fixture()

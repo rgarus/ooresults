@@ -17,11 +17,11 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+import csv
 import io
 from typing import Any
 
 import bottle
-import clevercsv as csv
 
 import ooresults.pdf.series
 from ooresults import model

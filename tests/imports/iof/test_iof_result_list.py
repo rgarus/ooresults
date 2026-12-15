@@ -17,6 +17,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import date
 from datetime import datetime
 from datetime import timedelta
@@ -885,11 +886,11 @@ def test_import_result_list_classes() -> None:
   </ClassResult>
 </ResultList>
 """
-    s_am = datetime(2020, 2, 9, 10, 5, 0, tzinfo=timezone.utc)
-    f_am = datetime(2020, 2, 9, 10, 25, 21, tzinfo=timezone.utc)
-    s_bm = datetime(2020, 2, 9, 10, 6, 0, tzinfo=timezone.utc)
-    s_cm = datetime(2020, 2, 9, 10, 0, 0, tzinfo=timezone.utc)
-    f_cm = datetime(2020, 2, 9, 10, 33, 21, tzinfo=timezone.utc)
+    s_am = datetime(2020, 2, 9, 10, 5, 0, tzinfo=UTC)
+    f_am = datetime(2020, 2, 9, 10, 25, 21, tzinfo=UTC)
+    s_bm = datetime(2020, 2, 9, 10, 6, 0, tzinfo=UTC)
+    s_cm = datetime(2020, 2, 9, 10, 0, 0, tzinfo=UTC)
+    f_cm = datetime(2020, 2, 9, 10, 33, 21, tzinfo=UTC)
 
     event, results, status = iof_result_list.parse_result_list(
         bytes(content, encoding="utf-8")
@@ -1181,11 +1182,9 @@ def test_export_result_list_classes() -> None:
                             not_competing=False,
                             result=result_type.PersonRaceResult(
                                 status=ResultStatus.OK,
-                                start_time=datetime(
-                                    2020, 2, 9, 10, 5, 0, tzinfo=timezone.utc
-                                ),
+                                start_time=datetime(2020, 2, 9, 10, 5, 0, tzinfo=UTC),
                                 finish_time=datetime(
-                                    2020, 2, 9, 10, 25, 21, tzinfo=timezone.utc
+                                    2020, 2, 9, 10, 25, 21, tzinfo=UTC
                                 ),
                                 time=1221,
                                 split_times=[
@@ -1219,9 +1218,7 @@ def test_export_result_list_classes() -> None:
                             not_competing=False,
                             result=result_type.PersonRaceResult(
                                 status=ResultStatus.DID_NOT_FINISH,
-                                start_time=datetime(
-                                    2020, 2, 9, 10, 6, 0, tzinfo=timezone.utc
-                                ),
+                                start_time=datetime(2020, 2, 9, 10, 6, 0, tzinfo=UTC),
                                 split_times=[
                                     result_type.SplitTime(
                                         control_code="41", status=SpStatus.OK, time=501
@@ -1269,11 +1266,9 @@ def test_export_result_list_classes() -> None:
                             chip="1234567",
                             result=result_type.PersonRaceResult(
                                 status=ResultStatus.MISSING_PUNCH,
-                                start_time=datetime(
-                                    2020, 2, 9, 10, 0, 0, tzinfo=timezone.utc
-                                ),
+                                start_time=datetime(2020, 2, 9, 10, 0, 0, tzinfo=UTC),
                                 finish_time=datetime(
-                                    2020, 2, 9, 10, 33, 21, tzinfo=timezone.utc
+                                    2020, 2, 9, 10, 33, 21, tzinfo=UTC
                                 ),
                                 time=2001,
                                 split_times=[

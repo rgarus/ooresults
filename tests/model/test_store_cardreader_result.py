@@ -37,12 +37,12 @@ from ooresults.repo import repo
 from ooresults.repo.sqlite_repo import SqliteRepo
 
 
-entry_time = datetime.datetime(2015, 1, 1, 13, 38, 59, tzinfo=datetime.timezone.utc)
-s1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.timezone.utc)
-c1 = datetime.datetime(2015, 1, 1, 12, 39, 1, tzinfo=datetime.timezone.utc)
-c2 = datetime.datetime(2015, 1, 1, 12, 39, 3, tzinfo=datetime.timezone.utc)
-c3 = datetime.datetime(2015, 1, 1, 12, 39, 5, tzinfo=datetime.timezone.utc)
-f1 = datetime.datetime(2015, 1, 1, 12, 39, 7, tzinfo=datetime.timezone.utc)
+entry_time = datetime.datetime(2015, 1, 1, 13, 38, 59, tzinfo=datetime.UTC)
+s1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.UTC)
+c1 = datetime.datetime(2015, 1, 1, 12, 39, 1, tzinfo=datetime.UTC)
+c2 = datetime.datetime(2015, 1, 1, 12, 39, 3, tzinfo=datetime.UTC)
+c3 = datetime.datetime(2015, 1, 1, 12, 39, 5, tzinfo=datetime.UTC)
+f1 = datetime.datetime(2015, 1, 1, 12, 39, 7, tzinfo=datetime.UTC)
 
 
 def t(a: datetime.datetime, b: datetime.datetime) -> int:

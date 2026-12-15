@@ -20,7 +20,6 @@
 import copy
 import datetime
 from collections.abc import Iterator
-from datetime import timezone
 from unittest.mock import patch
 
 import pytest
@@ -121,11 +120,11 @@ def competitor_id(db: SqliteRepo, club_id: int) -> int:
         )
 
 
-S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-C1 = datetime.datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-C2 = datetime.datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-C3 = datetime.datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-F1 = datetime.datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.UTC)
+C1 = datetime.datetime(2015, 1, 1, 12, 39, 1, tzinfo=datetime.UTC)
+C2 = datetime.datetime(2015, 1, 1, 12, 39, 3, tzinfo=datetime.UTC)
+C3 = datetime.datetime(2015, 1, 1, 12, 39, 5, tzinfo=datetime.UTC)
+F1 = datetime.datetime(2015, 1, 1, 12, 39, 7, tzinfo=datetime.UTC)
 
 
 @pytest.fixture

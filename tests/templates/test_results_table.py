@@ -18,7 +18,6 @@
 
 
 import datetime
-from datetime import timezone
 from typing import Optional
 
 import pytest
@@ -80,7 +79,7 @@ def class_info_2(event: EventType) -> ClassInfoType:
     )
 
 
-S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+S1 = datetime.datetime(2015, 1, 1, 12, 38, 59, tzinfo=datetime.UTC)
 
 
 @pytest.fixture()

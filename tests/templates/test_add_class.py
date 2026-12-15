@@ -17,8 +17,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 import pytest
 
@@ -282,7 +282,7 @@ def test_mass_start_is_defined(class_: ClassType, courses: list[CourseType]) -> 
         hour=14,
         minute=30,
         second=0,
-        tzinfo=timezone.utc,
+        tzinfo=UTC,
     )
     html = Html(text=render.add_class(class_=class_, courses=courses))
 

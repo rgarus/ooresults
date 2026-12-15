@@ -137,7 +137,7 @@ class Config:
             ]
         )
         # Create and sign certificate
-        now = datetime.datetime.now(datetime.timezone.utc)
+        now = datetime.datetime.now(datetime.UTC)
         expiry = now + datetime.timedelta(days=20 * 365)
         cert = (
             x509.CertificateBuilder()

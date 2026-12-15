@@ -299,7 +299,7 @@ async def test_if_streaming_is_enabled_then_connect_is_called_until_connected(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -420,7 +420,7 @@ async def test_if_no_answer_then_reconnect_after_45_sec(
         # send
         C(name="mock_ws.send"),
         # recv -> TimeoutError()'
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(15)
         C(name="mock_sleep", kwargs={"delay": 15}),
     ]
@@ -441,7 +441,7 @@ async def test_if_no_answer_then_reconnect_after_45_sec(
         # send
         C(name="mock_ws.send"),
         # recv -> TimeoutError}'
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(15)
         C(name="mock_sleep", kwargs={"delay": 15}),
     ]
@@ -565,7 +565,7 @@ async def test_if_answer_is_error_then_repeat_sending_actual_result_after_30_sec
         # recv -> '{"result": "error"}'
         C(name="mock_ws.recv", value='{"result": "error"}'),
         # recv -> Timeout
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -586,7 +586,7 @@ async def test_if_answer_is_error_then_repeat_sending_actual_result_after_30_sec
         # recv -> '{"result": "error"}'
         C(name="mock_ws.recv", value='{"result": "error"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -699,7 +699,7 @@ async def test_if_answer_is_ok_then_repeat_sending_different_results_every_30_se
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -724,7 +724,7 @@ async def test_if_answer_is_ok_then_repeat_sending_different_results_every_30_se
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0))
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -781,7 +781,7 @@ async def test_if_answer_is_ok_then_do_not_send_the_same_result_again(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -798,7 +798,7 @@ async def test_if_answer_is_ok_then_do_not_send_the_same_result_again(
         # event_class_results(3) -> event, []
         C(name="mock_event_class_results", kwargs={"event_id": 3}, value=(event, [])),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -823,7 +823,7 @@ async def test_if_answer_is_ok_then_do_not_send_the_same_result_again(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -903,7 +903,7 @@ async def test_if_answer_is_ok_and_connection_closed_then_reconnect_after_30_sec
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -960,7 +960,7 @@ async def test_if_stream_parameters_are_changed_then_reconnect(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -984,7 +984,7 @@ async def test_if_stream_parameters_are_changed_then_reconnect(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -1038,7 +1038,7 @@ async def test_if_stream_is_disabled_then_results_are_no_longer_send(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]
@@ -1124,7 +1124,7 @@ async def test_if_stream_is_enabled_then_connect_to_server(
         # recv -> '{"result": "ok"}'
         C(name="mock_ws.recv", value='{"result": "ok"}'),
         # recv -> Timeout()
-        C(name="mock_ws.recv", value=asyncio.TimeoutError()),
+        C(name="mock_ws.recv", value=TimeoutError()),
         # sleep(0)
         C(name="mock_sleep", kwargs={"delay": 0}),
     ]

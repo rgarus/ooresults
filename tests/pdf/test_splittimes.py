@@ -17,8 +17,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 import pytest
 
@@ -36,11 +36,11 @@ def t(a: datetime, b: datetime) -> int:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_status_ok(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 59, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 15, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 15, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 59, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 15, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 15, 39, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -81,10 +81,10 @@ def test_format_result_status_ok(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_status_mispunched(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -130,15 +130,15 @@ def test_format_result_status_mispunched(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_compute_result_status_ok_with_additionals(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -222,13 +222,13 @@ def test_compute_result_status_ok_with_additionals(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_with_si_times_changed(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 43, 7, tzinfo=timezone.utc)
-    si_s1 = datetime(2015, 1, 1, 12, 37, 59, tzinfo=timezone.utc)
-    si_c1 = datetime(2015, 1, 1, 12, 50, 1, tzinfo=timezone.utc)
-    si_c2 = datetime(2015, 1, 1, 12, 51, 3, tzinfo=timezone.utc)
-    si_f1 = datetime(2015, 1, 1, 12, 53, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 43, 7, tzinfo=UTC)
+    si_s1 = datetime(2015, 1, 1, 12, 37, 59, tzinfo=UTC)
+    si_c1 = datetime(2015, 1, 1, 12, 50, 1, tzinfo=UTC)
+    si_c2 = datetime(2015, 1, 1, 12, 51, 3, tzinfo=UTC)
+    si_f1 = datetime(2015, 1, 1, 12, 53, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -274,10 +274,10 @@ def test_format_result_with_si_times_changed(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_with_unknown_punch_times(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
     c1 = SplitTime.NO_TIME
     c2 = SplitTime.NO_TIME
-    f1 = datetime(2015, 1, 1, 12, 43, 7, tzinfo=timezone.utc)
+    f1 = datetime(2015, 1, 1, 12, 43, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -309,10 +309,10 @@ def test_format_result_with_unknown_punch_times(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_with_no_start_time(standard: bool) -> None:
-    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 41, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 41, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 15, 42, 7, tzinfo=timezone.utc)
+    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 41, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 41, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 15, 42, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=None,
@@ -364,9 +364,9 @@ def test_format_result_with_no_start_time(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_with_no_start_time_and_no_finish_time(standard: bool) -> None:
-    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 41, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 41, 5, tzinfo=timezone.utc)
+    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 41, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 41, 5, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=None,
@@ -418,9 +418,9 @@ def test_format_result_with_no_start_time_and_no_finish_time(standard: bool) -> 
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_with_no_finish_time(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 41, 3, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 40, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 41, 3, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -456,10 +456,10 @@ def test_format_result_with_no_finish_time(standard: bool) -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_format_result_with_voided_legs(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 43, 3, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 44, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 43, 3, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 44, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -502,10 +502,10 @@ def test_format_result_with_voided_legs(standard: bool) -> None:
 
 
 def test_format_result_with_voided_leg_and_missing_punch() -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 43, 3, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 44, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 43, 3, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 44, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -541,10 +541,10 @@ def test_format_result_with_voided_leg_and_missing_punch() -> None:
 
 
 def test_format_result_with_voided_leg_and_unknown_punch_time() -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
     c1 = SplitTime.NO_TIME
-    c2 = datetime(2015, 1, 1, 12, 43, 3, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 44, 7, tzinfo=timezone.utc)
+    c2 = datetime(2015, 1, 1, 12, 43, 3, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 44, 7, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,
@@ -581,15 +581,15 @@ def test_format_result_with_voided_leg_and_unknown_punch_time() -> None:
 
 @pytest.mark.parametrize("standard", [True, False])
 def test_compute_result_remove_unnecessary_additionals(standard: bool) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     result = PersonRaceResult(
         start_time=s1,

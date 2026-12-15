@@ -17,8 +17,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 
 import pytest
 
@@ -53,11 +53,11 @@ def test_compute_result_status_ok(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -113,10 +113,10 @@ def test_compute_result_status_mispunched(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103", "104"]
     result = PersonRaceResult(
@@ -174,15 +174,15 @@ def test_compute_result_status_ok_with_additionals(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -275,12 +275,12 @@ def test_compute_result_with_unknown_punch_times(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
     c1 = SplitTime.NO_TIME
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
     c3 = SplitTime.NO_TIME
     c4 = SplitTime.NO_TIME
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -352,14 +352,14 @@ def test_compute_result_and_delete_additional_splittime_without_punch_times(
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -446,15 +446,15 @@ def test_compute_result_and_contain_additional_splittime_with_si_punch_time_but_
     status_old: ResultStatus,
     status_new: ResultStatus,
 ) -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
-    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=timezone.utc)
-    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=timezone.utc)
-    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    c4 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
+    c5 = datetime(2015, 1, 1, 12, 39, 9, tzinfo=UTC)
+    c6 = datetime(2015, 1, 1, 12, 39, 11, tzinfo=UTC)
+    c7 = datetime(2015, 1, 1, 12, 39, 13, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 15, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -530,11 +530,11 @@ def test_compute_result_and_contain_additional_splittime_with_si_punch_time_but_
 
 
 def test_compute_result_first_leg_voided() -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -586,11 +586,11 @@ def test_compute_result_first_leg_voided() -> None:
 
 
 def test_compute_result_last_leg_voided() -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -642,11 +642,11 @@ def test_compute_result_last_leg_voided() -> None:
 
 
 def test_compute_result_several_legs_voided() -> None:
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -702,11 +702,11 @@ def test_compute_result_several_legs_voided() -> None:
 def test_compute_result_legs_voided_with_unknown_punch_times_can_not_always_be_substracted_1() -> (
     None
 ):
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
     c1 = SplitTime.NO_TIME
-    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=timezone.utc)
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    c2 = datetime(2015, 1, 1, 12, 39, 3, tzinfo=UTC)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -762,11 +762,11 @@ def test_compute_result_legs_voided_with_unknown_punch_times_can_not_always_be_s
 def test_compute_result_legs_voided_with_unknown_punch_times_can_not_always_be_substracted_2() -> (
     None
 ):
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
     c2 = SplitTime.NO_TIME
     c3 = SplitTime.NO_TIME
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
@@ -822,11 +822,11 @@ def test_compute_result_legs_voided_with_unknown_punch_times_can_not_always_be_s
 def test_compute_result_legs_voided_with_unknown_punch_times_are_substracted_if_possible() -> (
     None
 ):
-    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=timezone.utc)
-    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=timezone.utc)
+    s1 = datetime(2015, 1, 1, 12, 38, 59, tzinfo=UTC)
+    c1 = datetime(2015, 1, 1, 12, 39, 1, tzinfo=UTC)
     c2 = SplitTime.NO_TIME
-    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=timezone.utc)
-    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=timezone.utc)
+    c3 = datetime(2015, 1, 1, 12, 39, 5, tzinfo=UTC)
+    f1 = datetime(2015, 1, 1, 12, 39, 7, tzinfo=UTC)
 
     controls = ["101", "102", "103"]
     result = PersonRaceResult(
