@@ -17,11 +17,11 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+import csv
 import io
 from datetime import datetime
 from datetime import timedelta
 
-import clevercsv as csv
 from unidecode import unidecode
 
 from ooresults.imports.types.entry_dict import EntryDict
@@ -162,6 +162,38 @@ def create(entries: list[EntryType], class_list: list[ClassInfoType]) -> bytes:
     return content.encode(encoding="windows-1252")
 
 
+def _detect_dialect(sample: str, delimiters: str) -> csv.Dialect | type[csv.Dialect]:
+    # Optional: clevercsv for better dialect detection
+    try:
+        import clevercsv  # type: ignore[import-not-found]  # noqa: PLC0415
+
+        d = clevercsv.Sniffer().sniff(sample=sample, delimiters=delimiters)
+        if d is not None:
+            return d.to_csv_dialect()
+        pass
+    except Exception:
+        pass
+
+    # Standard library csv.Sniffer
+    try:
+        d = csv.Sniffer().sniff(sample=sample, delimiters=delimiters)
+        if d is not None:
+            return d
+    except Exception:
+        pass
+
+    # Fallback: use delimiter of the first line (header line)
+    try:
+        first_line = sample.splitlines()[0]
+        d = csv.Sniffer().sniff(sample=first_line, delimiters=delimiters)
+        if d is not None:
+            return d
+    except Exception:
+        pass
+
+    raise RuntimeError("Delimiter not recognized")
+
+
 def parse(content: bytes) -> list[EntryDict]:
     column_nr: dict[str, int] = {}
     parsed_result: list[EntryDict] = []
@@ -171,10 +203,7 @@ def parse(content: bytes) -> list[EntryDict]:
     except Exception:
         decoded_content = content.decode(encoding="windows-1252")
 
-    dialect = csv.Sniffer().sniff(decoded_content, delimiters=",;\t")
-    if dialect is None:
-        raise RuntimeError("Delimiter not recognized")
-
+    dialect = _detect_dialect(sample=decoded_content, delimiters=",;\t")
     for values in csv.reader(io.StringIO(decoded_content), dialect=dialect):
         if column_nr == {}:
             for i, v in enumerate(values):

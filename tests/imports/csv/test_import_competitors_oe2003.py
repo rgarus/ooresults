@@ -20,6 +20,9 @@
 from datetime import UTC
 from datetime import datetime
 
+import pytest
+
+from ooresults.imports.csv.oe2003 import _detect_dialect
 from ooresults.imports.csv.oe2003 import parse
 from ooresults.otypes import result_type
 from ooresults.otypes import start_type
@@ -46,9 +49,10 @@ header = [
 tz = datetime.now(UTC).astimezone().tzinfo
 
 
-def test_separator_comma() -> None:
-    value = "c,v,n,,,,,,,,,,"
-    content = bytes(",".join(header) + "\n" + value, encoding="utf-8")
+@pytest.mark.parametrize("delimiter", [",", ";", "\t"])
+def test_separator(delimiter) -> None:
+    value = "c,v,n,,,,,,,,,,".replace(",", delimiter)
+    content = bytes(delimiter.join(header) + "\n" + value, encoding="utf-8")
     assert parse(content) == [
         {
             "first_name": "v",
@@ -67,46 +71,15 @@ def test_separator_comma() -> None:
     ]
 
 
-def test_separator_semicolon() -> None:
-    value = "c;v;n;;;;;;;;;;"
-    content = bytes(";".join(header) + "\n" + value, encoding="utf-8")
-    assert parse(content) == [
-        {
-            "first_name": "v",
-            "last_name": "n",
-            "class_": "",
-            "club": "",
-            "chip": "c",
-            "sex": None,
-            "year": None,
-            "not_competing": False,
-            "result": result_type.PersonRaceResult(
-                status=ResultStatus.INACTIVE, time=None
-            ),
-            "start": start_type.PersonRaceStart(),
-        }
-    ]
-
-
-def test_separator_tab() -> None:
-    value = "c\tv\tn\t\t\t\t\t\t\t\t\t\t"
-    content = bytes("\t".join(header) + "\n" + value, encoding="utf-8")
-    assert parse(content) == [
-        {
-            "first_name": "v",
-            "last_name": "n",
-            "class_": "",
-            "club": "",
-            "chip": "c",
-            "sex": None,
-            "year": None,
-            "not_competing": False,
-            "result": result_type.PersonRaceResult(
-                status=ResultStatus.INACTIVE, time=None
-            ),
-            "start": start_type.PersonRaceStart(),
-        }
-    ]
+@pytest.mark.parametrize("delimiter", [",", ";", "\t"])
+def test_detect_dialect(delimiter) -> None:
+    header = delimiter.join(
+        ["xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx"]
+    )
+    value = delimiter.join(["c", "v", "n", "14:05:00", "14:36:11", ""])
+    dialect = _detect_dialect(sample=header + "\n" + value, delimiters=",;\t")
+    assert dialect.delimiter == delimiter
+    assert dialect.quotechar == '"'
 
 
 def test_quoted_data() -> None:
@@ -990,3 +963,13 @@ def test_import_extra_fields() -> None:
             "start": start_type.PersonRaceStart(),
         },
     ]
+
+
+def test_delimiter_recognized_but_header_incorrect() -> None:
+    header = "xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx"
+    value = "c,v,n,14:05:00,14:36:11,,,,"
+    with pytest.raises(
+        expected_exception=RuntimeError,
+        match="Chip column not found",
+    ):
+        parse(content=bytes(header + "\n" + value, encoding="utf-8"))

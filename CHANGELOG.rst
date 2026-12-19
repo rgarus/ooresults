@@ -8,11 +8,12 @@ Changelog
 Added
 ^^^^^
 
-- Python 3.14 is now supported.
+- Python 3.14 and Python 3.15 are now supported.
 
 Changed
 ^^^^^^^
 
+- The Python package “clevercsv” is no longer required, but can be installed if necessary to detect the CSV delimiter being used.
 - Python 3.10 is no longer supported.
 
 Fixed
