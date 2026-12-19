@@ -18,6 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Intended Audience :: End Users/Desktop",
     "Development Status :: 4 - Beta",
@@ -27,7 +28,6 @@ dependencies = [
     "bottle == 0.13.4",
     "case-converter >= 1.2.0",
     "cheroot >= 11.1.2",
-    "clevercsv >= 0.8.0",
     "fastclasses-json >= 0.9.0",
     "fpdf2 == 2.8.9",
     "iso8601 >= 2.1.0",
@@ -46,6 +46,10 @@ dependencies = [
 
 
 [project.optional-dependencies]
+csv = [
+    "clevercsv >= 0.8.0",
+]
+
 test = [
     "pytest >= 9.2.0",
     "pytest-asyncio >= 1.5.0",

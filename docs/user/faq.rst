@@ -29,4 +29,13 @@ Häufige Fragen
    werden. Ebenso kann sie als Datenbankdatei auf anderen Rechnern mit einer
    ooresults Installation verwendet werden.
 
+|
 
+**Was bedeutet die Fehlermeldung "Delimiter not recognized" beim Importieren von CSV-Dateien?**
+
+   Die Fehlermeldung besagt, daß das in der CSV-Datei verwendete Spalten-Trennzeichen nicht erkannt
+   werden konnte. In solchen Fällen kann versucht werden, mit Hilfe des Python-Pakets clevercsv das
+   Spalten-Trennzeichen zu bestimmen.
+   
+   Das Paket clevercsv kann mit dem Befehl "python -m pip install clevercsv" oder dem Befehl
+   "python -m pip install ooresults[dev]" zusätzlich installiert werden.

@@ -90,6 +90,7 @@ The software should be tested for the following Python versions:
 - Python 3.12
 - Python 3.13
 - Python 3.14
+- Python 3.15
 
 
 .. code-block::

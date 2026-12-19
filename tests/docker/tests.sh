@@ -15,3 +15,7 @@ docker run --mount type=bind,src=.,dst=/app/git-local --tty venv313
 docker build -f tests/docker/Dockerfile --build-arg IMAGE=python:3.14-slim -t venv314 .
 docker run --mount type=bind,src=.,dst=/app/git-local --tty venv314
 [ $? -eq 0 ]  || exit 1
+
+docker build -f tests/docker/Dockerfile --build-arg IMAGE=python:3.15-slim -t venv315 .
+docker run --mount type=bind,src=.,dst=/app/git-local --tty venv315
+[ $? -eq 0 ]  || exit 1
