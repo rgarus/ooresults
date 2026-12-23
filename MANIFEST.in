@@ -5,4 +5,6 @@ include ooresults/static/*.css
 include ooresults/static/*.js
 include ooresults/templates/*.html
 include ooresults/templates/si/*.html
+recursive-include examples *.py
 recursive-include tests *.py
+recursive-include webtests *.py *.xml *.txt *.csv

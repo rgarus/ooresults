@@ -96,7 +96,7 @@ The software should be tested for the following Python versions:
 .. code-block::
 
    cd <git-local>
-   <venv>/bin/python -m pytest tests
+   <venv>/bin/python -m pytest tests examples
    <venv>/bin/python -m pytest webtests
 
 

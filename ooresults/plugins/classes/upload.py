@@ -20,6 +20,7 @@
 from abc import ABC
 from abc import abstractmethod
 from configparser import ConfigParser
+from typing import Self
 
 
 class Answer(ABC):
@@ -27,20 +28,25 @@ class Answer(ABC):
 
     @abstractmethod
     def to_html(self) -> str:
+        """Render the answer of the upload as a HTML string."""
         raise NotImplementedError
 
 
 class Upload(ABC):
     """Abstract class to upload an IOF 3.0 ResultList to a remote server."""
 
+    @classmethod
     @abstractmethod
-    def __init__(self, config: ConfigParser) -> None:
+    def plugins(cls, config: ConfigParser) -> list[Self]:
+        """Create a list of Upload plugin instances."""
         raise NotImplementedError
 
     @abstractmethod
     def name(self) -> str:
+        """Text for selecting the plugin in the entries upload dialog."""
         raise NotImplementedError
 
     @abstractmethod
     def upload(self, content: bytes) -> Answer:
+        """Upload an IOF 3.0 ResultList to a remote server."""
         raise NotImplementedError

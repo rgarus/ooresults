@@ -26,25 +26,35 @@ from ooresults.plugins.classes.upload import Upload
 
 
 def import_upload_plugins(plugins: list[str], config: ConfigParser):
-    for plugin in list(dict.fromkeys(plugins)):
+    for module in list(dict.fromkeys(plugins)):
         try:
-            module = importlib.import_module(plugin)
-            for _, cls in inspect.getmembers(module, inspect.isclass):
+            _module = importlib.import_module(module)
+            logging.info(f'Plugin "{module}": Import successful')
+
+            for _, cls in inspect.getmembers(_module, inspect.isclass):
                 if (
                     issubclass(cls, Upload)
                     and cls is not Upload
-                    and cls.__module__ == module.__name__
+                    and cls.__module__ == _module.__name__
                     and cls.__subclasses__() == []
                     and not inspect.isabstract(cls)
                 ):
-                    upl = cls(config=config)
-                    if name := upl.name():
-                        logging.info(f'Plugin "{plugin}": Upload target "{name}" added')
-                        upload.append(upl)
+                    logging.info(
+                        f'Plugin "{module}": Upload subclass {cls.__name__} found'
+                    )
+                    p_list = cls.plugins(config=config)
+                    if p_list == []:
+                        logging.error(f'Plugin "{module}": No Upload target defined')
+                    for p in p_list:
+                        if name := p.name():
+                            logging.info(
+                                f'Plugin "{module}": Upload target "{name}" added'
+                            )
+                            upload.append(p)
         except ModuleNotFoundError:
-            logging.error(f'Plugin "{plugin}": Module not found')
+            logging.error(f'Plugin "{module}": Module not found')
         except ImportError:
-            logging.error(f'Plugin "{plugin}": Import error')
+            logging.error(f'Plugin "{module}": Import error')
 
 
 upload: list[Upload] = []

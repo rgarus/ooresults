@@ -37,10 +37,8 @@ def make_config(path: pathlib.Path, upload_section: str) -> configuration.Config
 
 def test_configuration_upload_default_is_none(tmp_path: pathlib.Path) -> None:
     c = make_config(path=tmp_path, upload_section="")
-    upload = ResultUpload(config=c.config)
-    assert upload._url == ""
-    assert upload._token == ""
-    assert upload._name == ""
+    plugins = ResultUpload.plugins(config=c.config)
+    assert plugins == []
 
 
 def test_configuration_upload_is_read(tmp_path: pathlib.Path) -> None:
@@ -53,10 +51,11 @@ def test_configuration_upload_is_read(tmp_path: pathlib.Path) -> None:
             "name = Example Cup\n"
         ),
     )
-    upload = ResultUpload(config=c.config)
-    assert upload._url == "https://www.example.org/cup_import.php"
-    assert upload._token == "a%b:c"
-    assert upload._name == "Example Cup"
+    plugins = ResultUpload.plugins(config=c.config)
+    assert len(plugins) == 1
+    assert plugins[0]._url == "https://www.example.org/cup_import.php"
+    assert plugins[0]._token == "a%b:c"
+    assert plugins[0]._name == "Example Cup"
 
 
 def test_configuration_upload_name_defaults_to_hostname(tmp_path: pathlib.Path) -> None:
@@ -68,10 +67,11 @@ def test_configuration_upload_name_defaults_to_hostname(tmp_path: pathlib.Path) 
             "token = secret\n"
         ),
     )
-    upload = ResultUpload(config=c.config)
-    assert upload._url == "https://www.example.org/cup_import.php"
-    assert upload._token == "secret"
-    assert upload._name == "www.example.org"
+    plugins = ResultUpload.plugins(config=c.config)
+    assert len(plugins) == 1
+    assert plugins[0]._url == "https://www.example.org/cup_import.php"
+    assert plugins[0]._token == "secret"
+    assert plugins[0]._name == "www.example.org"
 
 
 def test_configuration_upload_without_url_is_disabled(tmp_path: pathlib.Path) -> None:
@@ -79,10 +79,8 @@ def test_configuration_upload_without_url_is_disabled(tmp_path: pathlib.Path) ->
         path=tmp_path,
         upload_section=f"[{SECTION}]\nurl =\ntoken = secret\n",
     )
-    upload = ResultUpload(config=c.config)
-    assert upload._url == ""
-    assert upload._token == "secret"
-    assert upload._name == ""
+    plugins = ResultUpload.plugins(config=c.config)
+    assert plugins == []
 
 
 @pytest.mark.parametrize(
@@ -101,7 +99,7 @@ def test_configuration_upload_url_must_use_https(
             path=tmp_path,
             upload_section=f"[{SECTION}]\nurl = {url}\ntoken = secret\n",
         )
-        ResultUpload(config=c.config)
+        ResultUpload.plugins(config=c.config)
 
 
 def test_configuration_upload_http_is_allowed_for_localhost(
@@ -111,10 +109,11 @@ def test_configuration_upload_http_is_allowed_for_localhost(
         path=tmp_path,
         upload_section=f"[{SECTION}]\nurl = http://localhost:8000/cup_import.php\ntoken = secret\n",
     )
-    upload = ResultUpload(config=c.config)
-    assert upload._url == "http://localhost:8000/cup_import.php"
-    assert upload._token == "secret"
-    assert upload._name == "localhost"
+    plugins = ResultUpload.plugins(config=c.config)
+    assert len(plugins) == 1
+    assert plugins[0]._url == "http://localhost:8000/cup_import.php"
+    assert plugins[0]._token == "secret"
+    assert plugins[0]._name == "localhost"
 
 
 def test_configuration_upload_token_is_required(tmp_path: pathlib.Path) -> None:
@@ -123,4 +122,4 @@ def test_configuration_upload_token_is_required(tmp_path: pathlib.Path) -> None:
             path=tmp_path,
             upload_section=f"[{SECTION}]\nurl = https://www.example.org/cup_import.php\n",
         )
-        ResultUpload(config=c.config)
+        ResultUpload.plugins(config=c.config)

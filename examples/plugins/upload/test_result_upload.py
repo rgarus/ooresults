@@ -17,18 +17,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-import configparser
-import json
-from typing import Any
 from unittest.mock import Mock
 from unittest.mock import patch
 
 import pytest
 import requests
-from requests import Response
 from requests.structures import CaseInsensitiveDict
-
-from tests.templates.conftest import Html
 
 from .result_upload import ResultAnswer
 from .result_upload import ResultUpload
@@ -39,22 +33,7 @@ POST = "examples.plugins.upload.result_upload.requests.post"
 
 
 def target(url: str) -> ResultUpload:
-    upload = ResultUpload(config=configparser.ConfigParser())
-    upload._url = url
-    upload._token = "secret"
-    upload._name = "Test Cup"
-    return upload
-
-
-@pytest.fixture
-def response() -> Response:
-    response = requests.Response()
-    response.status_code = 200
-    response._content = b""
-    response.headers = CaseInsensitiveDict(
-        {"Location": "https://www.example.org/cup_import.php"}
-    )
-    return response
+    return ResultUpload(url=url, token="secret", name="Test Cup")
 
 
 def assert_called(mock_post: Mock) -> None:
@@ -71,89 +50,46 @@ def assert_called(mock_post: Mock) -> None:
     )
 
 
-def test_upload_sends_result_list_with_token(response: Response) -> None:
-    response._content = json.dumps(
-        {
-            "ok": True,
-            "message": "52 results received",
-            "review_url": "https://www.example.org/cup.php?page=import&id=7",
-        }
-    ).encode()
+@pytest.mark.parametrize(
+    "code, reason",
+    [
+        (200, "OK"),
+        (400, "Bad Request"),
+        (401, "Unauthorized"),
+        (500, "Internal Server Error"),
+    ],
+)
+def test_upload_with_http_code(code: int, reason: str) -> None:
+    response = requests.Response()
+    response.status_code = code
+    response.reason = reason
+    response.url = URL
 
     with patch(target=POST, autospec=True, return_value=response) as mock_post:
         answer = target(url=URL).upload(content=b"<ResultList/>")
 
     assert_called(mock_post=mock_post)
     assert answer == ResultAnswer(
-        ok=True,
-        message="52 results received",
-        review_url="https://www.example.org/cup.php?page=import&id=7",
+        ok=code < 400,
+        message=f"HTTP {code}: {reason} for url {URL}",
     )
 
 
-def test_upload_error_reported_by_server(response: Response) -> None:
-    response.status_code = 401
-    response._content = json.dumps({"ok": False, "message": "Invalid token"}).encode()
-
-    with patch(target=POST, autospec=True, return_value=response) as mock_post:
-        answer = target(url=URL).upload(content=b"<ResultList/>")
-    assert_called(mock_post=mock_post)
-    assert answer == ResultAnswer(ok=False, message="Invalid token")
-
-
-def test_upload_is_only_ok_with_http_status_200(response: Response) -> None:
-    response.status_code = 500
-    response._content = json.dumps({"ok": True, "message": "something"}).encode()
-
-    with patch(target=POST, autospec=True, return_value=response) as mock_post:
-        answer = target(url=URL).upload(content=b"<ResultList/>")
-    assert_called(mock_post=mock_post)
-    assert answer.ok is False
-
-
-def test_upload_answer_is_not_json(response: Response) -> None:
-    response.status_code = 500
-    response._content = b"<html>\n<body>Internal Server Error</body>\n</html>"
-
-    with patch(target=POST, autospec=True, return_value=response) as mock_post:
-        answer = target(url=URL).upload(content=b"<ResultList/>")
-    assert_called(mock_post=mock_post)
-    assert answer == ResultAnswer(
-        ok=False,
-        message="Unexpected answer from 127.0.0.1 (HTTP 500): <html> <body>Internal Server Error</body> </html>",
+def test_upload_does_not_follow_redirects() -> None:
+    response = requests.Response()
+    response.status_code = 303
+    response.reason = "See other"
+    response.url = URL
+    response.headers = CaseInsensitiveDict(
+        {"Location": "https://www.example.org/cup_import.php"}
     )
 
-
-def test_upload_does_not_follow_redirects(response: Response) -> None:
-    response.status_code = 301
-    response._content = json.dumps(
-        {
-            "ok": True,
-            "message": "52 results received",
-            "review_url": "https://www.example.org/cup.php?page=import&id=7",
-        }
-    ).encode()
-
     with patch(target=POST, autospec=True, return_value=response) as mock_post:
         answer = target(url=URL).upload(content=b"<ResultList/>")
+
     assert_called(mock_post=mock_post)
     assert answer.ok is False
     assert "redirects to https://www.example.org/cup_import.php" in answer.message
-
-
-@pytest.mark.parametrize("review_url", ["javascript:alert(1)", 42, ""])
-def test_upload_invalid_review_url_is_ignored(
-    response: Response, review_url: Any
-) -> None:
-    response.status_code = 200
-    response._content = json.dumps(
-        {"ok": True, "message": "received", "review_url": review_url}
-    ).encode()
-
-    with patch(target=POST, autospec=True, return_value=response) as mock_post:
-        answer = target(url=URL).upload(content=b"<ResultList/>")
-    assert_called(mock_post=mock_post)
-    assert answer == ResultAnswer(ok=True, message="received", review_url=None)
 
 
 def test_upload_connection_timeout() -> None:
@@ -164,7 +100,7 @@ def test_upload_connection_timeout() -> None:
 
     assert_called(mock_post=mock_post)
     assert answer == ResultAnswer(
-        ok=False, message="No answer from 127.0.0.1 (timeout)."
+        ok=False, message="No answer from 127.0.0.1 (timeout)"
     )
 
 
@@ -176,7 +112,7 @@ def test_upload_read_timeout() -> None:
 
     assert_called(mock_post=mock_post)
     assert answer == ResultAnswer(
-        ok=False, message="No answer from 127.0.0.1 (timeout)."
+        ok=False, message="No answer from 127.0.0.1 (timeout)"
     )
 
 
@@ -189,35 +125,5 @@ def test_upload_connection_refused() -> None:
     assert_called(mock_post=mock_post)
     assert answer == ResultAnswer(
         ok=False,
-        message="Cannot connect to 127.0.0.1. Please check the internet connection.",
+        message="Cannot connect to 127.0.0.1",
     )
-
-
-def test_render_answer_if_ok_is_true_and_rewiew_url_is_undefined() -> None:
-    answer = ResultAnswer(ok=True, message="test", review_url=None)
-
-    html = Html(text=answer.to_html())
-    p_list = html.findall(path=".//div/p")
-    assert len(p_list) == 1
-    assert p_list[0].text == "Upload successful: test"
-
-
-def test_render_answer_if_ok_is_false_and_rewiew_url_is_undefined() -> None:
-    answer = ResultAnswer(ok=False, message="test", review_url=None)
-
-    html = Html(text=answer.to_html())
-    p_list = html.findall(path=".//div/p")
-    assert len(p_list) == 1
-    assert p_list[0].text == "Upload failed: test"
-
-
-def test_render_answer_if_rewiew_url_is_defined() -> None:
-    answer = ResultAnswer(ok=True, message="test", review_url="abc")
-
-    html = Html(text=answer.to_html())
-    p_list = html.findall(path=".//div/p")
-    assert len(p_list) == 2
-    assert p_list[0].text == "Upload successful: test"
-
-    a = p_list[1].find(path=".//a")
-    assert a is not None and a.attrib["href"] == "abc"
